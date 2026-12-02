@@ -3,7 +3,7 @@
   "id": "21-437",
   "name": "Cloverdale Ice & Sports Complex",
   "sectors": [
-   "public-spaces-recreation"
+   "public-recreation"
   ],
   "service": "Supply & Install",
   "client": "Graham Construction & Engineering Inc.",
@@ -21,7 +21,7 @@
   "id": "21-378",
   "name": "Vernon Search and Rescue Centre",
   "sectors": [
-   "civic-buildings-facilities"
+   "emergency-response"
   ],
   "service": "Design-Build, Supply & Install",
   "client": "Sawchuk Developments Co. Ltd.",
@@ -44,7 +44,7 @@
   "id": "21-384",
   "name": "Queen Margaret’s Sports Dome",
   "sectors": [
-   "public-spaces-recreation"
+   "public-recreation"
   ],
   "service": "Supply & Install",
   "client": "Knappett Projects Inc.",
@@ -65,7 +65,7 @@
   "id": "20-359",
   "name": "Saanich West Coast Response Centre",
   "sectors": [
-   "civic-buildings-facilities"
+   "emergency-response"
   ],
   "service": "Supply & Install",
   "client": "Durwest Construction Management Inc.",
@@ -86,7 +86,7 @@
   "id": "22-270",
   "name": "Beecher Bay West Coast Response Centre",
   "sectors": [
-   "civic-buildings-facilities"
+   "emergency-response"
   ],
   "service": "Supply & Install",
   "client": "Durwest Construction Management Inc.",
@@ -172,7 +172,8 @@
   "name": "Greenrock Industrial Commercial Centre",
   "sectors": [
    "commercial",
-   "industrial"
+   "industrial",
+   "warehousing-distribution"
   ],
   "service": "Supply & Install",
   "client": "Saywell Contracting Ltd.",
@@ -193,6 +194,7 @@
   "id": "13-623",
   "name": "RJ Industrial Commercial Warehousing",
   "sectors": [
+   "warehousing-distribution",
    "commercial"
   ],
   "service": "Supply & Install",

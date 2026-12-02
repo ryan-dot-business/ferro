@@ -25,33 +25,6 @@
    ]
   ]
  },
- "waste-water": {
-  "challenges": "Waste and water facilities are essential. Communities, municipalities, and industrial operations rely on them every day, and if they’re not functioning properly, everyone feels the impact. Whether our structure is part of a water treatment plant, wastewater facility, waste management operation, or a maintenance building, the work comes with tight site constraints, demanding work environments, public accountability, and long-term performance expectations. From access and ventilation considerations, every small detail can have a massive impact on performance in the field.",
-  "solutions": "We support waste and water projects with metal building consulting, engineering, manufacturing, and coordination expertise tailored to complex operating demands. Working alongside project teams, we define what the structure needs to house, protect, and support, and then align the building system around those requirements. By doing our part early, we help owners, contractors, engineers, and consultants account for site conditions, envelope performance, equipment access, approvals, and long-term maintenance needs before fabrication begins. The result is a structure built around site realities, not just drawings.",
-  "svc_head": [
-   "How We Support",
-   "Waste & Water"
-  ],
-  "svc_body": "Waste and water operations need metal buildings that stand up to both scrutiny and the stress of day-to-day operations. So we bring practical design input, system knowledge, and disciplined project support to help teams make better decisions before details become delays.",
-  "services": [
-   [
-    "Tailored Systems",
-    "Facilities in this sector often face increased exposure to moisture, which can affect ventilation and overall durability. With these challenges in mind, we help teams select and coordinate the right panels, frames, insulation, coatings, and other components to ensure the build is built for real operating conditions."
-   ],
-   [
-    "Constructability Review",
-    "To build better, you need to make sure everything is buildable first. Through design-assist input, constructability reviews, budget analysis, and system coordination, we address major and minor details to ensure there are no conflicts. If any conflicts come up, we make sure they’re resolved before the project moves into fabrication."
-   ],
-   [
-    "Operational Flow",
-    "Waste and water buildings often need to accommodate large equipment, which means specialized openings and overhead clearances are needed to support efficient movement through the space. We incorporate these elements into the plan from the start, building a structure that supports daily workflows."
-   ],
-   [
-    "Documentation & QA",
-    "Projects in this sector often come with clear expectations regarding documentation, inspections, and accountability, especially when they serve the general public. We help projects meet these expectations through extensive QA/QC processes, clear communication, and organized documentation from start to finish."
-   ]
-  ]
- },
  "aviation-transport": {
   "challenges": "Aviation and transport facilities often call for steel buildings that do more than provide covered space. Hangars, support buildings, vehicle maintenance areas, and other structures need to account for large clear spans, custom openings, vehicle and equipment movement, site access, and systems that keep daily work moving. These projects can also involve tight schedules, active operating environments, and coordination with existing infrastructure. That means every structure needs to be planned around practical use and the site constraints that can affect performance once the building is up and running.",
   "solutions": "Our team supports aviation and transport projects as consultants who understand the engineering, manufacturing, and installation requirements and how they need to be adjusted to suit the facility's operational needs. From large openings and envelope systems to structural loads, access requirements, and installation considerations, we help project teams work through details before fabrication starts. This foundational planning helps owners, contractors, engineers, and other project teams reduce uncertainty and keep the structure aligned with the site, schedule, and other operational needs.",
@@ -76,33 +49,6 @@
    [
     "Preconstruction Support",
     "The most important work happens before physical construction starts. Through design-assist input, full constructability reviews, budget considerations, and system coordination, we reduce risk before anything reaches the site. It’s a method that adds value at every stage, not just up front."
-   ]
-  ]
- },
- "civic-buildings-facilities": {
-  "challenges": "Government and institutional projects are shaped by so much more than the building. They need to meet strict procurement requirements and performance expectations while supporting long-term public use and accounting for the scrutiny that accompanies public or institutional investment. Some facilities are built for storage, training, maintenance, recreation, emergency response, or operational support. Others need to account for post-disaster performance, severe weather, specialized access, or future expansion. In every case, the structure needs to be built to perform and properly coordinated from the start.",
-  "solutions": "At Ferro, we support government and institutional projects with trusted consulting, engineering, and manufacturing expertise that meets precise requirements. By helping teams work through the details that influence performance, from frame systems and openings to coatings and envelope design, we support stronger documentation and efficient processes every step of the way. Our role is to bring clarity and support the work by aligning building systems with the site, budget, operating needs, and approval processes. It’s how we deliver structures that are ready for the responsibilities they carry.",
-  "svc_head": [
-   "Services & Support for",
-   "Institutional Projects"
-  ],
-  "svc_body": "Government and institutional buildings need to balance cost control, durability, public accountability, and practical performance. We bring the technical insight and coordination to help project teams make informed decisions before it becomes too difficult to make changes.",
-  "services": [
-   [
-    "Procurement Support",
-    "Public projects often include defined procurement processes, review requirements, and documentation expectations. We help teams meet these requirements with clear consulting, thorough QA/QC practices, and organized project information from initial planning through project close-out."
-   ],
-   [
-    "Long-Term Durability",
-    "These structures need systems selected to support how the building will actually be used in practice, not just on paper. After we fully understand the facility’s environment, occupancy, equipment, and long-term maintenance needs, we coordinate building systems to support reliable performance."
-   ],
-   [
-    "Site Readiness Planning",
-    "From exposure to severe weather to specialized access, existing site constraints, and future expansion needs, every project brings its own set of challenges. We account for all of them early on and create a clear path forward, ensuring the finished structure is perfect for the site it stands on."
-   ],
-   [
-    "Efficiency & Adaptability",
-    "Pre-engineered metal buildings offer practical advantages for public-sector projects, from efficient fabrication and long-lasting durability to flexible layouts that support future expansion plans. We help project teams make the most of those advantages by determining the best frame, envelope, and accessory systems for the building’s use, budget, and long-term plans."
    ]
   ]
  },
@@ -184,6 +130,87 @@
    [
     "Specification-Driven Delivery",
     "Submittals, inspection records, and close-out documentation organized to satisfy defence reviewers and keep approvals moving."
+   ]
+  ]
+ },
+ "emergency-response": {
+  "challenges": "Government and institutional projects are shaped by so much more than the building. They need to meet strict procurement requirements and performance expectations while supporting long-term public use and accounting for the scrutiny that accompanies public or institutional investment. Some facilities are built for storage, training, maintenance, recreation, emergency response, or operational support. Others need to account for post-disaster performance, severe weather, specialized access, or future expansion. In every case, the structure needs to be built to perform and properly coordinated from the start.",
+  "solutions": "At Ferro, we support government and institutional projects with trusted consulting, engineering, and manufacturing expertise that meets precise requirements. By helping teams work through the details that influence performance, from frame systems and openings to coatings and envelope design, we support stronger documentation and efficient processes every step of the way. Our role is to bring clarity and support the work by aligning building systems with the site, budget, operating needs, and approval processes. It’s how we deliver structures that are ready for the responsibilities they carry.",
+  "svc_head": [
+   "Services & Support for",
+   "Institutional Projects"
+  ],
+  "svc_body": "Government and institutional buildings need to balance cost control, durability, public accountability, and practical performance. We bring the technical insight and coordination to help project teams make informed decisions before it becomes too difficult to make changes.",
+  "services": [
+   [
+    "Procurement Support",
+    "Public projects often include defined procurement processes, review requirements, and documentation expectations. We help teams meet these requirements with clear consulting, thorough QA/QC practices, and organized project information from initial planning through project close-out."
+   ],
+   [
+    "Long-Term Durability",
+    "These structures need systems selected to support how the building will actually be used in practice, not just on paper. After we fully understand the facility’s environment, occupancy, equipment, and long-term maintenance needs, we coordinate building systems to support reliable performance."
+   ],
+   [
+    "Site Readiness Planning",
+    "From exposure to severe weather to specialized access, existing site constraints, and future expansion needs, every project brings its own set of challenges. We account for all of them early on and create a clear path forward, ensuring the finished structure is perfect for the site it stands on."
+   ],
+   [
+    "Efficiency & Adaptability",
+    "Pre-engineered metal buildings offer practical advantages for public-sector projects, from efficient fabrication and long-lasting durability to flexible layouts that support future expansion plans. We help project teams make the most of those advantages by determining the best frame, envelope, and accessory systems for the building’s use, budget, and long-term plans."
+   ]
+  ]
+ },
+ "public-recreation": {
+  "challenges": "Government and institutional projects are shaped by so much more than the building. They need to meet strict procurement requirements and performance expectations while supporting long-term public use and accounting for the scrutiny that accompanies public or institutional investment. Some facilities are built for storage, training, maintenance, recreation, emergency response, or operational support. Others need to account for post-disaster performance, severe weather, specialized access, or future expansion. In every case, the structure needs to be built to perform and properly coordinated from the start.",
+  "solutions": "At Ferro, we support government and institutional projects with trusted consulting, engineering, and manufacturing expertise that meets precise requirements. By helping teams work through the details that influence performance, from frame systems and openings to coatings and envelope design, we support stronger documentation and efficient processes every step of the way. Our role is to bring clarity and support the work by aligning building systems with the site, budget, operating needs, and approval processes. It’s how we deliver structures that are ready for the responsibilities they carry.",
+  "svc_head": [
+   "Services & Support for",
+   "Institutional Projects"
+  ],
+  "svc_body": "Government and institutional buildings need to balance cost control, durability, public accountability, and practical performance. We bring the technical insight and coordination to help project teams make informed decisions before it becomes too difficult to make changes.",
+  "services": [
+   [
+    "Procurement Support",
+    "Public projects often include defined procurement processes, review requirements, and documentation expectations. We help teams meet these requirements with clear consulting, thorough QA/QC practices, and organized project information from initial planning through project close-out."
+   ],
+   [
+    "Long-Term Durability",
+    "These structures need systems selected to support how the building will actually be used in practice, not just on paper. After we fully understand the facility’s environment, occupancy, equipment, and long-term maintenance needs, we coordinate building systems to support reliable performance."
+   ],
+   [
+    "Site Readiness Planning",
+    "From exposure to severe weather to specialized access, existing site constraints, and future expansion needs, every project brings its own set of challenges. We account for all of them early on and create a clear path forward, ensuring the finished structure is perfect for the site it stands on."
+   ],
+   [
+    "Efficiency & Adaptability",
+    "Pre-engineered metal buildings offer practical advantages for public-sector projects, from efficient fabrication and long-lasting durability to flexible layouts that support future expansion plans. We help project teams make the most of those advantages by determining the best frame, envelope, and accessory systems for the building’s use, budget, and long-term plans."
+   ]
+  ]
+ },
+ "warehousing-distribution": {
+  "challenges": "Warehousing and logistics operations live and die by throughput. Buildings have to accommodate high stacking, heavy racking loads, dock doors and truck courts, and room to grow, while hitting tight budgets and opening dates. Small layout decisions about column spacing, clear heights, and door placement shape how efficiently the building works for decades.",
+  "solutions": "We design pre-engineered buildings around how goods actually move. Clear-span frames and planned bay spacing keep floors open for racking and equipment, loading access and door packages are coordinated early, and the envelope is specified for the conditions inside. The result is a facility that's efficient to build, efficient to run, and ready to expand.",
+  "svc_head": [
+   "Built Around",
+   "How Goods Move"
+  ],
+  "svc_body": "From single-tenant warehouses to multi-unit distribution and storage, we deliver steel buildings that support efficient material handling and long-term operations.",
+  "services": [
+   [
+    "Clear-Span Warehouses",
+    "Open floor plans with planned clear heights and bay spacing for racking, forklifts, and future layout changes."
+   ],
+   [
+    "Loading & Access",
+    "Dock doors, overhead doors, canopies, and truck court coordination designed around your traffic and operations."
+   ],
+   [
+    "Multi-Tenant Storage",
+    "Business condos and storage buildings with individual access, mandoors, and roll-up doors in every bay."
+   ],
+   [
+    "Expansion-Ready Design",
+    "Endwalls and frames planned for future additions, so your building can grow with your operation."
    ]
   ]
  }
