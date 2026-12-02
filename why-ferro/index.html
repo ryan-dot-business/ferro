@@ -1077,6 +1077,29 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
   .nl-img{min-height:0;height:180px}
   .nl-body{padding:26px 20px 36px}
 }
+/* Why Ferro: three reason blocks (copy beside photo, alternating), process icons, warranty in the labour block */
+.wf-hero-img:not(.wf-wrap){width:100%}
+.wf-blocks{display:flex;flex-direction:column;gap:30px;margin-top:100px}
+.wf-block{display:grid;grid-template-columns:3fr 2fr;background:var(--wf-panel);min-height:300px;overflow:hidden;isolation:isolate}
+.wf-block-flip{grid-template-columns:2fr 3fr}
+.wf-block-copy{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:48px 48px}
+.wf-block .wf-media{min-height:300px}
+.wf-card-top{display:flex;flex-direction:column;gap:18px}
+.wf-card-ico{color:#e5a824;display:block}
+.wf-rel-copy .wf-warranty{height:180px;margin-top:14px;padding:8px;gap:8px}
+.wf-rel-copy .wf-w-num b{font-size:48px}
+.wf-rel-copy .wf-w-label{font-size:14px;text-align:center;padding-inline:8px}
+.wf-warranty-note{margin:0;font-family:var(--text);font-size:14px;line-height:1.4;color:rgba(255,255,255,.55)}
+.wf-rel-tall .wf-rel-media{min-height:520px}
+@media (max-width:820px){
+  .wf-blocks{gap:16px;margin-top:56px}
+  .wf-block,.wf-block-flip{grid-template-columns:1fr}
+  .wf-block .wf-media{min-height:0;aspect-ratio:4/3;order:-1}
+  .wf-block-copy{padding:26px 20px 30px}
+  .wf-rel-copy .wf-warranty{height:150px}
+  .wf-rel-copy .wf-w-num b{font-size:40px}
+  .wf-rel-tall .wf-rel-media{min-height:0}
+}
 /* ---------- phone type scale and home services (last, so it wins) ---------- */
 @media (max-width:820px){
   .h-xl{font-size:clamp(22px,6.4vw,26px)}
@@ -1264,40 +1287,33 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
     <p class="wf-lede" data-in style="--d:460">We’re dedicated to understanding the technical requirements and project realities behind complex steel building projects better than anyone.</p>
   </header>
 
-  <!-- navy: lead, banner, compliance + quality, planning -->
+  <!-- navy: full-bleed banner, then the three reasons -->
   <div class="wf-navy">
-    <figure class="wf-wrap wf-media plx wf-hero-img" data-in style="--d:520"><video class="img" id="wfBanner" src="/assets/wf-banner.mp4" poster="/assets/wf-banner.jpg" muted loop playsinline preload="metadata" aria-label="Ferro crews at work on steel building sites"></video></figure>
+    <figure class="wf-media plx wf-hero-img" data-in style="--d:520"><video class="img" id="wfBanner" src="/assets/wf-banner.mp4" poster="/assets/wf-banner.jpg" muted loop playsinline preload="metadata" aria-label="Ferro crews at work on steel building sites"></video></figure>
 
-    <section class="wf-wrap wf-lead-row" aria-label="Expertise and warranty" data-stagger=".wf-h,.wf-p,.wf-warranty" data-step="90">
-  <div class="wf-copy">
-      <h2 class="wf-h">Expertise That Stands Up to Scrutiny.</h2>
-      <p class="wf-p">Ferro supports remote, highly regulated, and performance-driven projects with extensive engineering expertise and a disciplined approach to documentation, backed by a collaborative approach that keeps projects moving. From early design input to manufacturing and installation support, we deliver steel solutions that stand up to scrutiny.</p>
-    </div>
-      <figure class="wf-warranty" aria-label="Ferro's workmanship warranty is five years; the industry standard is one year">
-        <div class="wf-w wf-w-ferro" style="--fill:1"><span class="wf-fill"></span><p class="wf-w-num"><b>5</b> year</p><p class="wf-w-label">Ferro warranty</p></div>
-        <span class="wf-vs" aria-hidden="true">vs</span>
-        <div class="wf-w" style="--fill:.2087"><span class="wf-fill"></span><p class="wf-w-num"><b>1</b> year</p><p class="wf-w-label">Industry Standard</p></div>
-      </figure>
-    </section>
-
-    <section class="wf-wrap wf-pair" aria-label="Compliance and complexity" data-stagger=".wf-col" data-step="120">
-      <div class="wf-col">
+    <div class="wf-wrap wf-blocks">
+      <article class="wf-block" aria-labelledby="wf-b1" data-stagger=".wf-h,.wf-p,.wf-media" data-step="90">
+        <div class="wf-block-copy">
+          <h2 class="wf-h" id="wf-b1">We Bring Certainty to Complexity.</h2>
+          <p class="wf-p">Complex steel buildings are our specialty. From demanding technical requirements to remote locations and intricate system integrations, we work through the details that make each project challenging. We ask the right questions early, coordinate with project partners, and turn complex requirements into practical solutions—giving your team a clear path from design through installation.</p>
+        </div>
+        <figure class="wf-media plx"><img class="img" src="/assets/wf-site.jpg" width="1128" height="832" alt="Overhead view of a steel-framed building site with roof decking going in" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="wf-block wf-block-flip" aria-labelledby="wf-b2" data-stagger=".wf-media,.wf-h,.wf-p" data-step="90">
         <figure class="wf-media plx"><img class="img" src="/assets/wf-compliance.jpg" width="1160" height="754" alt="A Ferro crew lead in a hi-vis vest walking a client through a finished ice rink" loading="lazy" decoding="async"></figure>
-        <p class="wf-p"><strong class="wf-lead-in">Advanced compliance.</strong> Highly regulated projects come with layers of requirements and reviews. We bring a practical understanding of applicable codes, standards, inspection processes, and approval expectations to each project, helping teams work within the framework instead of fighting against it.</p>
-      </div>
-      <div class="wf-col">
-        <figure class="wf-media plx"><img class="img" src="/assets/wf-quality.jpg" width="1160" height="754" alt="Aerial view of a finished steel building beside a road and landscaped walkway" loading="lazy" decoding="async"></figure>
-        <p class="wf-p"><strong class="wf-lead-in">Bring Certainty to Complexity.</strong> Complex steel buildings are our specialty. From demanding technical requirements to remote locations and intricate system integrations, we work through the details that make each project challenging. We ask the right questions early, coordinate with project partners, and turn complex requirements into practical solutions—giving your team a clear path from design through installation.</p>
-      </div>
-    </section>
-
-    <section class="wf-wrap wf-panel" aria-labelledby="wf-planning" data-stagger=".wf-panel-media,.wf-h,.wf-p" data-step="90">
-      <figure class="wf-panel-media wf-media plx"><img class="img" src="/assets/wf-site.jpg" width="1128" height="832" alt="Overhead view of a steel-framed building site with roof decking going in" loading="lazy" decoding="async"></figure>
-      <div class="wf-panel-copy">
-        <h2 class="wf-h" id="wf-planning">Responsible work starts<br>with responsible planning.</h2>
-        <p class="wf-p">Safe sites and environmental responsibilities are rooted in clear expectations, strong communication, and consistent documentation for every team involved in the project. We use structured processes and smart digital tools to help track requirements and maintain visibility from the early planning stages through to the final close-out. That means fewer assumptions and clearer, readily available information whenever teams need it.</p>
-      </div>
-    </section>
+        <div class="wf-block-copy">
+          <h2 class="wf-h" id="wf-b2">Quality That Stands Up to Scrutiny.</h2>
+          <p class="wf-p">Ferro supports remote and performance-driven projects with extensive engineering expertise and a disciplined approach to quality management. Our Inspection and Test Plans (ITPs) establish clear quality checkpoints throughout fabrication and installation, ensuring work is consistently inspected, tested, documented, and aligned with project specifications. From early design input to manufacturing and installation support, we deliver steel solutions that stand up to scrutiny.</p>
+        </div>
+      </article>
+      <article class="wf-block" aria-labelledby="wf-b3" data-stagger=".wf-h,.wf-p,.wf-media" data-step="90">
+        <div class="wf-block-copy">
+          <h2 class="wf-h" id="wf-b3">Safety and Compliance, Built In.</h2>
+          <p class="wf-p">Highly regulated projects come with heightened safety responsibilities and environmental requirements. Ferro understands the standards, regulations, and expectations that come with these projects and takes a proactive approach to meeting them. Through safety coordination, clear communication, and consistent documentation, we work with project teams to support safe worksites, responsible environmental practices, and compliance throughout every stage of the project. We understand the bar is set high, and we bring the knowledge and discipline to meet it.</p>
+        </div>
+        <figure class="wf-media plx"><img class="img" src="/assets/wf-quality.jpg" width="1160" height="754" alt="" loading="lazy" decoding="async"><aside class="wf-note" aria-label="Image suggestion"><p class="wf-note-h"><span class="mask" aria-hidden="true" style="--m:url(/assets/camera.svg);width:20px;height:16px"></span><span class="mask wf-note-site" role="img" aria-label="Site." style="--m:url(/assets/site.svg);width:37px;height:14px"></span><span class="wf-note-tag">Suggestion</span></p><p>Image to be supplied by Ferro: a crew safety briefing on site.</p></aside></figure>
+      </article>
+    </div>
   </div>
 
   <!-- light: process and technology -->
@@ -1309,10 +1325,10 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
         <p class="wf-sub">Ferro steel buildings are built for accountability,</p>
       </div>
       <ol class="wf-wrap wf-cards">
-        <li class="wf-card"><h3>Going in</h3><p>We ask the right questions from the start. By understanding your building’s purpose, site conditions, and performance requirements, we identify opportunities and flag potential issues early—setting a clear direction for the project.</p></li>
-        <li class="wf-card"><h3>Pre-Planning</h3><p>We work through the details before fabrication begins. Our team reviews drawings, coordinates with project partners, and resolves code, scope, and construction challenges to reduce surprises and keep work moving.</p></li>
-        <li class="wf-card"><h3>Management</h3><p>We keep people informed and the project on track. Clear updates, regular reviews, and proactive coordination help clients, suppliers, consultants, and installation teams address small issues before they become costly delays.</p></li>
-        <li class="wf-card"><h3>Close-Out</h3><p>We finish with care and a clear handover. Quality reviews and complete project documentation—from final drawings to maintenance information and warranties—give your team what it needs to operate and maintain the building with confidence.</p></li>
+        <li class="wf-card"><div class="wf-card-top"><svg class="wf-card-ico" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25a11 11 0 1 1 7.8-3.2L30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11 11.5a3.5 3.5 0 1 1 4.2 3.4c-.8.2-1.2.8-1.2 1.6V18M14 21.3v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>Going in</h3></div><p>We ask the right questions from the start. By understanding your building’s purpose, site conditions, and performance requirements, we identify opportunities and flag potential issues early—setting a clear direction for the project.</p></li>
+        <li class="wf-card"><div class="wf-card-top"><svg class="wf-card-ico" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v20H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 14h24M11 14v14M15 20h9M15 24h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 4v6M23 4v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Pre-Planning</h3></div><p>We work through the details before fabrication begins. Our team reviews drawings, coordinates with project partners, and resolves code, scope, and construction challenges to reduce surprises and keep work moving.</p></li>
+        <li class="wf-card"><div class="wf-card-top"><svg class="wf-card-ico" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m10.5 16.5 4 4 7.5-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Management</h3></div><p>We keep people informed and the project on track. Clear updates, regular reviews, and proactive coordination help clients, suppliers, consultants, and installation teams address small issues before they become costly delays.</p></li>
+        <li class="wf-card"><div class="wf-card-top"><svg class="wf-card-ico" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l6 6v18H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 4v6h6M12 18l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Close-Out</h3></div><p>We finish with care and a clear handover. Quality reviews and complete project documentation—from final drawings to maintenance information and warranties—give your team what it needs to operate and maintain the building with confidence.</p></li>
       </ol>
     </section>
 
@@ -1320,6 +1336,7 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
       <div class="wf-panel-copy">
         <h2 class="wf-h" id="wf-tech">Technology That Makes<br>the Work Better</h2>
         <p class="wf-p">We choose technology with a clear purpose: to improve how we plan, manage, and deliver your project. From safety documentation and quality tracking to real-time reporting, our tools help us manage complex requirements and keep everyone informed.</p>
+        <p class="wf-p">We use structured processes and smart digital tools to help track requirements and maintain visibility from the early planning stages through to the final close-out. That means fewer assumptions and clearer, readily available information whenever teams need it.</p>
         <p class="wf-p">For clients and partners, that means clear project updates, easy access to essential documents, and better visibility into progress. For our team, it means less time on administration and more time solving problems before they affect the build.</p>
       </div>
       <figure class="wf-panel-media wf-media plx"><img class="img" src="/assets/wf-tech.jpg" width="1110" height="912" alt="A blue and silver Gescan building with a red entry canopy" loading="lazy" decoding="async"><aside class="wf-note" aria-label="Image suggestion"><p class="wf-note-h"><span class="mask" aria-hidden="true" style="--m:url(/assets/camera.svg);width:20px;height:16px"></span><span class="mask wf-note-site" role="img" aria-label="Site." style="--m:url(/assets/site.svg);width:37px;height:14px"></span><span class="wf-note-tag">Suggestion</span></p><p>A person on site with an iPad or some representation of project management process</p></aside></figure>
@@ -1335,13 +1352,19 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
       <p class="wf-sub">We’re able to guarantee our work in a way nobody else can, <br>because we’re dedicated to our people in a way nobody else is.</p>
     </div>
 
-    <article class="wf-wrap wf-rel" aria-labelledby="wf-labour" data-stagger=".eyebrow,.wf-h,.wf-p,.wf-rel-media" data-step="80">
+    <article class="wf-wrap wf-rel wf-rel-tall" aria-labelledby="wf-labour" data-stagger=".eyebrow,.wf-h,.wf-p,.wf-warranty,.wf-warranty-note,.wf-rel-media" data-step="80">
       <div class="wf-rel-copy">
         <p class="eyebrow wf-eyebrow">Labour</p>
         <h3 class="wf-h" id="wf-labour">We work with the best.</h3>
         <p class="wf-p">Quality installation starts with the people we bring to your site. We carefully qualify our installation partners and invest in lasting relationships built on respect, clear communication, and reliable support. Those relationships give us access to skilled crews we know and trust, so we can match your project with the right team—and deliver the workmanship your building demands.</p>
+        <figure class="wf-warranty" aria-label="Ferro's workmanship warranty covers installation and labour for five years; the industry standard is one year">
+          <div class="wf-w wf-w-ferro" style="--fill:1"><span class="wf-fill"></span><p class="wf-w-num"><b>5</b> year</p><p class="wf-w-label">Ferro workmanship warranty</p></div>
+          <span class="wf-vs" aria-hidden="true">vs</span>
+          <div class="wf-w" style="--fill:.2087"><span class="wf-fill"></span><p class="wf-w-num"><b>1</b> year</p><p class="wf-w-label">Industry standard</p></div>
+        </figure>
+        <p class="wf-warranty-note">Our workmanship warranty covers installation and labour, because we trust the crews we bring to your site.</p>
       </div>
-      <figure class="wf-rel-media wf-media plx"><img class="img" src="/assets/wf-labour.jpg" width="1118" height="796" alt="An installer with a tool belt checking steel framing from the scaffolding" loading="lazy" decoding="async"></figure>
+      <figure class="wf-rel-media wf-media plx"><img class="img" src="/assets/wf-labour.jpg" width="1118" height="796" alt="An installer with a tool belt checking steel framing from the scaffolding" loading="lazy" decoding="async"><aside class="wf-note" aria-label="Image suggestion"><p class="wf-note-h"><span class="mask" aria-hidden="true" style="--m:url(/assets/camera.svg);width:20px;height:16px"></span><span class="mask wf-note-site" role="img" aria-label="Site." style="--m:url(/assets/site.svg);width:37px;height:14px"></span><span class="wf-note-tag">Suggestion</span></p><p>Ferro to supply a different labour image.</p></aside></figure>
     </article>
 
     <article class="wf-wrap wf-rel wf-rel-tall" aria-labelledby="wf-mfg" data-stagger=".eyebrow,.wf-h,.wf-p,.wf-rel-media" data-step="80">
@@ -1351,6 +1374,16 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
         <p class="wf-p">Every project has different demands. Our dealer agreements with multiple Canadian and American manufacturers give us the flexibility to select the right partner for your building. We match manufacturing capabilities to your design, technical standards, and performance requirements—including the specialized demands of highly regulated projects. That means your building is backed by a manufacturer equipped to meet its requirements from the start.</p>
       </div>
       <figure class="wf-rel-media wf-media plx"><img class="img" src="/assets/wf-site.jpg" width="1128" height="832" alt="Overhead view of steel framing and roof decking going in on a building site" loading="lazy" decoding="async"><aside class="wf-note" aria-label="Image suggestion"><p class="wf-note-h"><span class="mask" aria-hidden="true" style="--m:url(/assets/camera.svg);width:20px;height:16px"></span><span class="mask wf-note-site" role="img" aria-label="Site." style="--m:url(/assets/site.svg);width:37px;height:14px"></span><span class="wf-note-tag">Suggestion</span></p><p>Something that shows the manufacturing process, sparks flying, inventory, something that connects with this section visually.</p></aside></figure>
+    </article>
+
+    <article class="wf-wrap wf-rel" aria-labelledby="wf-partners" data-stagger=".x-flag,.eyebrow,.wf-h,.wf-p,.wf-rel-media" data-step="80">
+      <div class="wf-rel-copy">
+        <span class="x-flag" style="align-self:flex-start">Draft copy · Ferro to confirm</span>
+        <p class="eyebrow wf-eyebrow">Project Partners</p>
+        <h3 class="wf-h" id="wf-partners">Aligned from day one.</h3>
+        <p class="wf-p">Owners, architects, engineers, and general contractors all bring their own priorities to a project. We work alongside them from the earliest conversations, sharing technical input, keeping documentation clear, and responding quickly when questions come up. That collaboration keeps everyone pointed at the same goal and is why so many of our partners come back to us project after project.</p>
+      </div>
+      <figure class="wf-rel-media wf-media plx"><img class="img" src="/assets/wf-hero.jpg" width="1600" height="1000" alt="Crews on aerial lifts working on a steel frame" loading="lazy" decoding="async"></figure>
     </article>
   </section>
 </main>
