@@ -1054,11 +1054,15 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
 }
 /* Why Ferro: three reason blocks (copy beside photo, alternating), process icons, warranty in the labour block */
 .wf-hero-img:not(.wf-wrap){width:100%;height:clamp(420px,56.25vw,82svh)}
-.wf-blocks{display:flex;flex-direction:column;gap:30px;margin-top:100px}
-.wf-block{display:grid;grid-template-columns:3fr 2fr;background:var(--wf-panel);min-height:300px;overflow:hidden;isolation:isolate}
-.wf-block-flip{grid-template-columns:2fr 3fr}
-.wf-block-copy{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:48px 48px}
-.wf-block .wf-media{min-height:300px}
+.wf-blocks{--side:max(var(--inner),(100% - 1200px) / 2);display:flex;flex-direction:column;gap:24px;margin-top:100px}
+/* copy stays in the 1200 column; the photo runs out to the page edge */
+.wf-block{display:grid;grid-template-columns:calc(var(--side) + 600px) 1fr;background:var(--wf-panel);min-height:480px;overflow:hidden;isolation:isolate}
+.wf-block-flip{grid-template-columns:1fr calc(var(--side) + 600px)}
+.wf-block-copy{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:80px 64px 80px var(--side)}
+.wf-block-flip .wf-block-copy{padding:80px var(--side) 80px 64px}
+.wf-block .wf-media{min-height:480px}
+.wf-block .wf-h{font-size:28px}
+.wf-block-copy>*{max-width:560px}
 .wf-card-top{display:flex;flex-direction:column;gap:18px}
 .wf-card-ico{display:block;width:56px;height:56px}
 .wf-rel-copy .wf-warranty{height:180px;margin-top:14px;padding:8px;gap:8px}
@@ -1070,7 +1074,8 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
   .wf-blocks{gap:16px;margin-top:56px}
   .wf-block,.wf-block-flip{grid-template-columns:1fr}
   .wf-block .wf-media{min-height:0;aspect-ratio:4/3;order:-1}
-  .wf-block-copy{padding:26px 20px 30px}
+  .wf-block-copy,.wf-block-flip .wf-block-copy{padding:26px 20px 30px}
+  .wf-block .wf-h{font-size:21px}
   .wf-rel-copy .wf-warranty{height:150px}
   .wf-rel-copy .wf-w-num b{font-size:40px}
   .wf-rel-tall .wf-rel-media{min-height:0}
@@ -1402,7 +1407,7 @@ main > .sectors:has(+ .promos){padding-bottom:90px}
   <div class="wf-navy">
     <figure class="wf-media plx wf-hero-img" data-in style="--d:520"><video class="img" id="wfBanner" src="assets/wf-banner.mp4" poster="assets/wf-banner.jpg" muted loop playsinline preload="metadata" aria-label="Ferro crews at work on steel building sites"></video></figure>
 
-    <div class="wf-wrap wf-blocks">
+    <div class="wf-blocks">
       <article class="wf-block" aria-labelledby="wf-b1" data-stagger=".wf-h,.wf-p,.wf-media" data-step="90">
         <div class="wf-block-copy">
           <h2 class="wf-h" id="wf-b1">We Bring Certainty to Complexity.</h2>
