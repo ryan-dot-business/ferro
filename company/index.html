@@ -1224,6 +1224,34 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .x-art-body > h2{font-size:22px;margin-top:36px}
   .x-art-quote p{font-size:20px}
 }
+/* text link into a dialog (Why Ferro tech) */
+.wf-tlink{align-self:flex-start;margin-top:4px;padding:0;border:0;background:none;font-family:var(--text);font-size:16px;color:var(--wf-ink,#081b3d);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.wf-tlink:hover{text-decoration-thickness:2px}
+/* tech dialog: SiteDocs + Visibuild */
+.tdlg{width:min(920px,calc(100% - 32px))}
+.tdlg-in{position:relative;padding:48px 44px 36px;display:flex;flex-direction:column;gap:28px}
+.tdlg-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:640px}
+.tdlg-head .eyebrow{color:#b8820f}
+.tdlg-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tdlg-tool{padding:26px 26px 24px;background:var(--mist);font-family:var(--text);font-size:15px;line-height:1.45;color:rgba(8,27,61,.75)}
+.tdlg-tool h3{margin:4px 0 10px;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.03em;color:var(--navy-900)}
+.tdlg-tool p{margin:0}
+.tdlg-tag{display:inline-block;font-family:var(--ui);font-stretch:100%;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b8820f}
+.tdlg-tool ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tdlg-tool li{position:relative;padding-left:22px;font-size:14px}
+.tdlg-tool li::before{content:"\2713";position:absolute;left:0;top:0;font-weight:700;color:var(--navy-800)}
+.tdlg-flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
+.tdlg-flow li{counter-increment:st;padding-top:14px;border-top:2px solid var(--navy-800);font-family:var(--text);font-size:13px;line-height:1.4;color:rgba(8,27,61,.65)}
+.tdlg-flow b{display:block;margin-bottom:4px;font-family:var(--ui);font-stretch:100%;font-size:14px;color:var(--navy-900)}
+.tdlg-flow b::before{content:counter(st) ". ";color:#b8820f}
+.tdlg-foot{display:flex;gap:10px;padding-top:24px;border-top:1px solid rgba(8,27,61,.12)}
+@media (max-width:820px){
+  .tdlg{width:100%}
+  .tdlg-in{padding:36px 20px 28px;gap:22px}
+  .tdlg-tools,.tdlg-flow{grid-template-columns:1fr}
+  .tdlg-tool{padding:22px 20px}
+  .tdlg-flow{gap:12px}
+}
 /* ---------- phone type scale and home services (last, so it wins) ---------- */
 @media (max-width:820px){
   .h-xl{font-size:clamp(22px,6.4vw,26px)}
@@ -2088,6 +2116,12 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       if (bad.length){ bad[0].querySelector('input,textarea,select').focus(); return; }
       form.classList.add('sent'); form.querySelector('.x-done').focus?.();
     });
+  });
+
+  /* simple dialogs: [data-dlg-open="id"] opens that dialog; backdrop or [data-close] closes it */
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-dlg-open]'); if (o){ document.getElementById(o.dataset.dlgOpen)?.showModal(); return; }
+    const d = e.target.closest('dialog.tdlg'); if (d && (e.target === d || e.target.closest('[data-close]'))) d.close();
   });
 
   /* newsletter: open from any [data-news-open], check the email, then thank them (not wired to a list yet) */
