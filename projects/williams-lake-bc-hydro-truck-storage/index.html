@@ -1090,15 +1090,16 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 }
 /* Why Ferro: three reason blocks (copy beside photo, alternating), process icons, warranty in the labour block */
 .wf-hero-img:not(.wf-wrap){width:100%;height:clamp(420px,56.25vw,82svh)}
-.wf-blocks{container-type:inline-size;width:100%;--side:max(var(--inner),(100cqw - 1200px) / 2);display:flex;flex-direction:column;gap:24px;margin-top:100px}
-/* copy stays in the 1200 column; the photo runs out to the page edge */
-.wf-block{display:grid;grid-template-columns:calc(var(--side) + 600px) 1fr;background:var(--wf-panel);min-height:480px;overflow:hidden;isolation:isolate}
-.wf-block-flip{grid-template-columns:1fr calc(var(--side) + 600px)}
-.wf-block-copy{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:80px 64px 80px var(--side)}
-.wf-block-flip .wf-block-copy{padding:80px var(--side) 80px 64px}
-.wf-block .wf-media{min-height:480px}
-.wf-block .wf-h{font-size:28px}
-.wf-block-copy>*{max-width:560px}
+.wf-blocks{display:flex;flex-direction:column;gap:100px;margin-top:100px}
+/* copy and photo sit in the 1200 column on the page navy; photo height steps up block to block */
+.wf-block{display:grid;grid-template-columns:minmax(0,591fr) minmax(0,559fr);gap:50px;align-items:start}
+.wf-block-flip{grid-template-columns:minmax(0,559fr) minmax(0,591fr)}
+.wf-block-copy{display:flex;flex-direction:column;gap:12px;padding-top:60px}
+.wf-block-copy>*{max-width:559px}
+.wf-block .wf-h{font-size:26px}
+.wf-block .wf-media{height:290px}
+.wf-block:nth-child(2) .wf-media{height:312px}
+.wf-block:nth-child(3) .wf-media{height:360px}
 .wf-card-top{display:flex;flex-direction:column;gap:18px}
 .wf-card-ico{display:block;width:56px;height:56px}
 .wf-warranty-box{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:20px 20px 10px;background:#081b3d}
@@ -1110,10 +1111,11 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 .wf-warranty-note{margin:0;font-family:var(--text);font-size:14px;line-height:1.2;letter-spacing:-.03em;color:rgba(255,255,255,.5);text-align:center;text-wrap:balance}
 .wf-rel-tall .wf-rel-media{min-height:520px}
 @media (max-width:820px){
-  .wf-blocks{gap:16px;margin-top:56px}
+  .wf-blocks{gap:48px;margin-top:56px}
   .wf-block,.wf-block-flip{grid-template-columns:1fr}
-  .wf-block .wf-media{min-height:0;aspect-ratio:4/3;order:-1}
-  .wf-block-copy,.wf-block-flip .wf-block-copy{padding:26px 20px 30px}
+  .wf-block .wf-media,.wf-block:nth-child(n) .wf-media{height:auto;aspect-ratio:4/3;order:-1}
+  .wf-block,.wf-block-flip{gap:20px}
+  .wf-block-copy,.wf-block-flip .wf-block-copy{padding:0}
   .wf-block .wf-h{font-size:21px}
   .wf-warranty-box{padding:14px 14px 10px}
   .wf-rel-copy .wf-warranty{height:140px;gap:8px}
@@ -1186,10 +1188,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .x-study-copy .wf-h{font-size:21px}
 }
 @media (min-width:821px) and (max-width:1100px){
-  .wf-block,.wf-block-flip{grid-template-columns:1fr 1fr;min-height:420px}
-  .wf-block-copy{padding:56px 40px 56px var(--side)}
-  .wf-block-flip .wf-block-copy{padding:56px var(--side) 56px 40px}
-  .wf-block .wf-media{min-height:420px}
+  .wf-block,.wf-block-flip{gap:36px}
+  .wf-block-copy{padding-top:24px}
+}
 }
 /* insight article page: one reading column */
 .x-art-head .h-xl{max-width:860px}
