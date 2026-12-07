@@ -1132,6 +1132,38 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .wf-block-flip .wf-block-copy{padding:56px var(--side) 56px 40px}
   .wf-block .wf-media{min-height:420px}
 }
+/* insight article page: one reading column */
+.x-art-head .h-xl{max-width:860px}
+.x-art-meta{display:flex;gap:18px;justify-content:center;margin:4px 0 0;font-family:var(--text);font-size:14px;color:rgba(255,255,255,.6)}
+.x-art-body{width:min(680px,100% - 2 * var(--inner));margin:0 auto;font-family:var(--text);font-size:18px;line-height:1.65;color:rgba(8,27,61,.82)}
+.x-art-body > *{margin-block:0}
+.x-art-body > * + *{margin-top:22px}
+.x-art-body > blockquote p{margin:0}
+.x-art-dek{font-size:21px;line-height:1.5;color:var(--navy-900)}
+.x-art-body > h2{margin-top:52px;margin-bottom:-8px;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-.03em;color:var(--navy-900)}
+.x-art-body ul{margin:0;padding-left:20px}
+.x-art-body li + li{margin-top:10px}
+.x-art-body li b{color:var(--navy-900)}
+.x-art-body > .x-art-quote{margin:40px 0 0;padding:4px 0 4px 24px;border-left:3px solid #e5a824}
+.x-art-quote p{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.25;letter-spacing:-.02em;color:var(--navy-900)}
+.x-art-body > .x-art-fig{margin:44px -160px 0}
+@media (max-width:1100px){ .x-art-body > .x-art-fig{margin-inline:0} }
+.x-art-fig img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.x-art-fig figcaption{margin-top:10px;font-size:14px;color:rgba(8,27,61,.55)}
+.x-art-keys{margin-top:40px!important;padding:26px 28px;background:var(--mist)}
+.x-art-keys h3{margin:0 0 10px;font-family:var(--ui);font-stretch:100%;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b8820f}
+.x-art-keys ul{font-size:16px}
+.x-art-share{display:flex;align-items:center;gap:8px;padding-top:24px;border-top:1px solid rgba(8,27,61,.12);margin-top:48px!important;font-family:var(--ui);font-stretch:100%;font-weight:600;font-size:13px;color:rgba(8,27,61,.6)}
+.x-art-share span{margin-right:6px}
+.x-art-share .x-in{background:var(--mist);border:0;cursor:pointer;color:var(--navy-900)}
+.x-art-share .x-in.copied{background:#d9e3f4}
+.x-article .x-flag-row{margin-bottom:32px}
+@media (max-width:820px){
+  .x-art-body{font-size:16px}
+  .x-art-dek{font-size:18px}
+  .x-art-body > h2{font-size:22px;margin-top:36px}
+  .x-art-quote p{font-size:20px}
+}
 /* ---------- phone type scale and home services (last, so it wins) ---------- */
 @media (max-width:820px){
   .h-xl{font-size:clamp(22px,6.4vw,26px)}
@@ -1815,8 +1847,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   /* copy-to-clipboard rows (contact dropdown, Company menu) */
   document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
     const t0 = btn.dataset.t || (btn.dataset.t = btn.title), done = () => { btn.classList.add('copied'); btn.title = 'Copied'; setTimeout(() => { btn.classList.remove('copied'); btn.title = t0; }, 1600); };
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents(btn.querySelector('.c-text')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
-    try { navigator.clipboard.writeText(btn.dataset.copy).then(done, fallback); } catch (_) { fallback(); }
+    const fallback = () => { const tx = btn.querySelector('.c-text'); if (!tx) return; const r = document.createRange(); r.selectNodeContents(tx); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+    try { navigator.clipboard.writeText(btn.dataset.copy === 'link' ? location.href : btn.dataset.copy).then(done, fallback); } catch (_) { fallback(); }
   }));
 
   /* pages. Built for a host each page has a real URL (window.FERRO_PAGES); on the claude.ai preview they are #home and #why-ferro */
