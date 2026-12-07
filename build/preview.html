@@ -1085,6 +1085,11 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 .wf-rel-copy .wf-w-label{font-size:16px;text-align:center;padding-inline:8px}
 .wf-warranty-note{margin:0;font-family:var(--text);font-size:14px;line-height:1.2;letter-spacing:-.03em;color:rgba(255,255,255,.5);text-align:center;text-wrap:balance}
 .wf-rel-tall .wf-rel-media{min-height:520px}
+/* labour: copy sets the height, photo fills it */
+.wf-rel-labour .wf-rel-copy{padding:0 32px 0 0}
+.wf-rel-labour .wf-warranty-box{margin-top:30px}
+.wf-rel-labour .wf-rel-media{min-height:0}
+@media (max-width:820px){ .wf-rel-labour .wf-rel-copy{padding:0} .wf-rel-labour .wf-warranty-box{margin-top:16px} }
 @media (max-width:820px){
   .wf-blocks{gap:48px;margin-top:56px}
   .wf-block,.wf-block-flip{grid-template-columns:1fr}
@@ -1614,7 +1619,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       <p class="wf-sub">We’re able to guarantee our work in a way nobody else can, <br>because we’re dedicated to our people in a way nobody else is.</p>
     </div>
 
-    <article class="wf-wrap wf-rel wf-rel-tall" aria-labelledby="wf-labour" data-stagger=".eyebrow,.wf-h,.wf-p,.wf-warranty-box,.wf-rel-media" data-step="80">
+    <article class="wf-wrap wf-rel wf-rel-labour" aria-labelledby="wf-labour" data-stagger=".eyebrow,.wf-h,.wf-p,.wf-warranty-box,.wf-rel-media" data-step="80">
       <div class="wf-rel-copy">
         <p class="eyebrow wf-eyebrow">Labour</p>
         <h3 class="wf-h" id="wf-labour">We work with the best.</h3>
