@@ -173,7 +173,7 @@
   "sectors": [
    "commercial",
    "industrial",
-   "warehousing-distribution"
+   "warehousing"
   ],
   "service": "Supply & Install",
   "client": "Saywell Contracting Ltd.",
@@ -194,7 +194,7 @@
   "id": "13-623",
   "name": "RJ Industrial Commercial Warehousing",
   "sectors": [
-   "warehousing-distribution",
+   "warehousing",
    "commercial"
   ],
   "service": "Supply & Install",

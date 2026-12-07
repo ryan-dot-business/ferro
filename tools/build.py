@@ -31,7 +31,8 @@ SITE = "https://ferro.rd-bannon.workers.dev"
 SUFFIX = " — Ferro Steel Building Systems"
 URLS = {"home": "/", "why-ferro": "/why-ferro/"}
 OLD = {"/navy/": "/", "/navy/why-ferro/": "/why-ferro/", "/sectors/agricultural/": "/sectors/defence/", "/sectors/waste-water/": "/sectors/industrial/",
-       "/sectors/public-spaces-recreation/": "/sectors/public-recreation/", "/sectors/civic-buildings-facilities/": "/sectors/emergency-response/"}   # retired theme URLs that may still carry review comments
+       "/sectors/public-spaces-recreation/": "/sectors/public-recreation/", "/sectors/civic-buildings-facilities/": "/sectors/emergency-response/",
+       "/sectors/warehousing-distribution/": "/sectors/warehousing/"}   # retired theme URLs that may still carry review comments
 TITLES = {"home": "Ferro — Steel Building Systems", "why-ferro": "Why Ferro" + SUFFIX}
 DESCRIPTIONS = {
     "home": "Ferro Building Systems designs and builds custom pre-engineered steel buildings, backed by a five-year workmanship warranty.",
@@ -43,7 +44,7 @@ SECTORS = [
     ("energy-utilities", "Energy &amp; Utilities", "proj-19-685-0.jpg", "BC Hydro truck storage building in Williams Lake at sunset", False, "wf-site.jpg"),
     ("aviation-transport", "Aviation &amp; Transport", "proj-20-316-0.jpg", "A business jet inside the Advance Aerospace hangar at Boundary Bay Airport", False, "svc-integrated.jpg"),
     ("public-recreation", "Public &amp; Recreation", "proj-21-384-0.jpg", "Queen Margaret’s Sports Dome with its timber entry canopy", False, "project-feature.jpg"),
-    ("warehousing-distribution", "Warehousing &amp; Distribution", "proj-13-623-0.jpg", "RJ Industrial commercial warehousing units", False, "proj-21-466-1.jpg"),
+    ("warehousing", "Warehousing", "proj-13-623-0.jpg", "RJ Industrial commercial warehousing units", False, "proj-21-466-1.jpg"),
     ("emergency-response", "Emergency Response", "proj-21-378-0.jpg", "Vernon Search and Rescue Centre", False, "proj-22-270-0.jpg"),
     ("commercial", "Commercial", "proj-21-466-0.jpg", "Greenrock Industrial Commercial Centre in Nanaimo", False, "prj-kal-tire.jpg"),
     ("industrial", "Industrial", "proj-18-382-0.jpg", "The Axton fabrication facility in Delta", False, "int-crane-wide.jpg"),
@@ -76,26 +77,30 @@ def cta(h, p, btn, img, to="contact"):
   </section>'''
 
 
-def card(p):
-    sec = p["sectors"][0]
+def pslug(p):
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(p["name"]).lower().replace("’", "").replace("'", "")).strip("-")
+
+
+def card(p, chip=None):
+    sec = chip if chip in p["sectors"] else p["sectors"][0]
     loc = f'{p["city"]}, {p["prov"]}'
+    k = "project-" + pslug(p)
     return (f'<article class="x-pcard" data-project="{p["id"]}" data-sectors="{" ".join(p["sectors"])}" data-service="{html.escape(p["service"])}" data-prov="{p["prov"]}">'
             f'<div class="x-thumb"><span class="x-chip">{SECTOR_NAMES[sec]}</span><img src="assets/{p["img"]}" alt="" loading="lazy" decoding="async"></div>'
-            f'<h3><button class="x-open" type="button" aria-haspopup="dialog">{html.escape(p["name"])}</button></h3>'
-            f'<p class="x-meta">{loc} · {html.escape(p["service"])}</p></article>')
+            f'<h3><a class="x-open" data-page="{k}" href="#{k}">{html.escape(p["name"])}</a></h3>'
+            f'<p class="x-meta">{loc}</p></article>')
 
 
-def shelf(sector=None):
-    picks = [p for p in PROJECTS if sector in p["sectors"]] if sector else []
-    note = ""
-    if len(picks) < 3:   # thin sectors fill out with other work so the slider never looks empty
-        if not picks:
-            note = '<p class="x-flag-row"><span class="x-flag">No projects filed under this sector yet · showing recent work</span></p>'
-        picks += [p for p in PROJECTS if p not in picks][: max(0, 6 - len(picks))]
-    cards = "\n        ".join(card(p) for p in picks)
+def shelf(sector=None, exclude=None, head="The Proof is in<br>Our Projects", eyebrow="Projects"):
+    if sector:   # a sector shows only its own work (Ferro: every sector will carry 3 to 9 projects)
+        picks = [p for p in PROJECTS if sector in p["sectors"] and p["id"] != exclude]
+    else:
+        picks = [p for p in PROJECTS if p["id"] != exclude]
+    note = "" if picks else '<p class="x-flag-row"><span class="x-flag">Projects for this sector to come · Ferro to supply</span></p>'
+    cards = "\n        ".join(card(p, sector) for p in picks)
     return f'''<div class="x-shelf" data-shelf>
       <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
-        <div><p class="eyebrow">Projects</p><h2 class="h-xl">The Proof is in<br>Our Projects</h2></div>
+        <div><p class="eyebrow">{eyebrow}</p><h2 class="h-xl">{head}</h2></div>
         <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
       {note}
@@ -117,7 +122,6 @@ def projects_grid():
     provs = sorted({p["prov"] for p in PROJECTS})
     prov_names = {"BC": "British Columbia", "AB": "Alberta"}
     filters = (select("sector", "Sector", [(s, SECTOR_NAMES[s]) for s in used]) +
-               select("service", "Service", [(s, html.escape(s)) for s in services]) +
                select("prov", "Location", [(p, prov_names.get(p, p)) for p in provs]))
     cards = "\n      ".join(card(p) for p in PROJECTS)
     return f'''<div class="wf-wrap x-filters" role="group" aria-label="Filter projects" data-filters>
@@ -160,7 +164,7 @@ for slug, name, img, alt, ph, ctaimg in SECTORS:
                                for i, (t, b) in enumerate(c["services"]))
     flag = {"public-recreation": '<p class="x-flag-row"><span class="x-flag">Draft · no copy for this sector yet, showing Government &amp; Institutional copy</span></p>',
             "emergency-response": '<p class="x-flag-row"><span class="x-flag">Draft · Government &amp; Institutional copy, Ferro to confirm for Emergency Response</span></p>',
-            "warehousing-distribution": '<p class="x-flag-row"><span class="x-flag">Placeholder copy · Ferro to confirm</span></p>',
+            "warehousing": '<p class="x-flag-row"><span class="x-flag">Placeholder copy · Ferro to confirm</span></p>',
             "defence": '<p class="x-flag-row"><span class="x-flag">Placeholder copy · Ferro to confirm</span></p>'}.get(slug, "")
     key = f"sector-{slug}"
     fill = {"slug": slug, "name": name, "desc": desc, "img": f"assets/{img}", "alt": alt, "note": NOTE if ph else "",
@@ -171,6 +175,44 @@ for slug, name, img, alt, ph, ctaimg in SECTORS:
     URLS[key] = f"/sectors/{slug}/"
     TITLES[key] = plain(name) + SUFFIX
     DESCRIPTIONS[key] = plain(desc)
+
+for p in PROJECTS:
+    k = "project-" + pslug(p)
+    names = " · ".join(SECTOR_NAMES[x] for x in p["sectors"])
+    facts = [("Location", f'{p["city"]}, {p["prov"]}'), ("Sector", names), ("Service", html.escape(p["service"])),
+             ("Size", f'{p["size"]} sq ft' if p.get("size") else ""), ("Client", html.escape(p["client"]))]
+    dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts if b)
+    award = f'<p class="x-dlg-award">{html.escape(p["award"])}</p>' if p.get("award") else ""
+    desc = (f'<p class="wf-p">{html.escape(p["desc"])}</p>' if p.get("desc") else
+            '<p class="wf-p">Project story to come.</p><p class="x-flag-row left"><span class="x-flag">Project write-up · Ferro to supply</span></p>')
+    rest = p.get("gallery", [])[1:]
+    gallery = ("" if not rest else
+               '<section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60">' +
+               "".join(f'<li><img src="assets/{g}" alt="" loading="lazy" decoding="async"></li>' for g in rest) + "</ul></section>")
+    MAINS[k] = f'''<main class="wf pg" data-view="{k}" aria-labelledby="{k}-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="{k}-t" data-in style="--d:380">{html.escape(p["name"])}</h1>
+    <p class="wf-lede" data-in style="--d:460">{p["city"]}, {p["prov"]} · {names}</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/{p["img"]}" alt="{html.escape(p["name"])}" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts">{dl}</dl>
+      <div class="x-case-copy">{award}{desc}<a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project {ARR}</a></div>
+    </div>
+  </section>
+  {gallery}
+  <section class="x-sec" aria-label="More projects">
+    {shelf(p["sectors"][0], exclude=p["id"], head="More Work in<br>" + SECTOR_NAMES[p["sectors"][0]], eyebrow="Projects") if any(p["sectors"][0] in q["sectors"] and q["id"] != p["id"] for q in PROJECTS) else shelf(None, exclude=p["id"], head="More of<br>Our Work")}
+  </section>
+  <!--@cta h="Ready to Get Started?" p="The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details." btn="Start The Conversation" img="wf-labour.jpg" -->
+</main>'''
+    URLS[k] = f"/projects/{pslug(p)}/"
+    TITLES[k] = html.unescape(p["name"]) + SUFFIX
+    DESCRIPTIONS[k] = f'{html.unescape(p["name"])}: a pre-engineered steel building by Ferro in {p["city"]}, {p["prov"]}.'
 
 for f in sorted((src / "pages").glob("*.html")):
     text = f.read_text(encoding="utf-8")

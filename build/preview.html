@@ -6,7 +6,7 @@
 <script>
 (function(){var r=document.documentElement;r.classList.add('intro');
 /* pages: real URLs when built for a host (window.FERRO_PAGES); #why-ferro on the claude.ai preview */
-var V=["why-ferro", "sector-energy-utilities", "sector-aviation-transport", "sector-public-recreation", "sector-warehousing-distribution", "sector-emergency-response", "sector-commercial", "sector-industrial", "sector-defence", "careers", "company", "contact", "insights", "integrated-systems", "pre-engineered", "preconstruction", "projects"];if(!window.FERRO_PAGES&&V.indexOf(location.hash.slice(1))>-1)r.setAttribute('data-page',location.hash.slice(1));
+var V=["why-ferro", "sector-energy-utilities", "sector-aviation-transport", "sector-public-recreation", "sector-warehousing", "sector-emergency-response", "sector-commercial", "sector-industrial", "sector-defence", "project-cloverdale-ice-sports-complex", "project-vernon-search-and-rescue-centre", "project-queen-margarets-sports-dome", "project-saanich-west-coast-response-centre", "project-beecher-bay-west-coast-response-centre", "project-williams-lake-bc-hydro-truck-storage", "project-advance-aerospace-addition", "project-axton-fabrication-expansion", "project-greenrock-industrial-commercial-centre", "project-rj-industrial-commercial-warehousing", "project-sidney-island-workshop", "careers", "company", "contact", "insights", "integrated-systems", "pre-engineered", "preconstruction", "projects"];if(!window.FERRO_PAGES&&V.indexOf(location.hash.slice(1))>-1)r.setAttribute('data-page',location.hash.slice(1));
 /* arriving through a page transition: skip the load intro so the incoming snapshot is the finished page */
 addEventListener('pagereveal',function(e){if(!e.viewTransition)return;r.classList.add('play','vt-arrive');
 e.viewTransition.finished.finally(function(){r.classList.remove('vt-arrive');});});})();
@@ -460,11 +460,22 @@ main[data-view]:not([data-view="home"]){display:none}
 [data-page="sector-energy-utilities"] main[data-view="sector-energy-utilities"]{display:block}
 [data-page="sector-aviation-transport"] main[data-view="sector-aviation-transport"]{display:block}
 [data-page="sector-public-recreation"] main[data-view="sector-public-recreation"]{display:block}
-[data-page="sector-warehousing-distribution"] main[data-view="sector-warehousing-distribution"]{display:block}
+[data-page="sector-warehousing"] main[data-view="sector-warehousing"]{display:block}
 [data-page="sector-emergency-response"] main[data-view="sector-emergency-response"]{display:block}
 [data-page="sector-commercial"] main[data-view="sector-commercial"]{display:block}
 [data-page="sector-industrial"] main[data-view="sector-industrial"]{display:block}
 [data-page="sector-defence"] main[data-view="sector-defence"]{display:block}
+[data-page="project-cloverdale-ice-sports-complex"] main[data-view="project-cloverdale-ice-sports-complex"]{display:block}
+[data-page="project-vernon-search-and-rescue-centre"] main[data-view="project-vernon-search-and-rescue-centre"]{display:block}
+[data-page="project-queen-margarets-sports-dome"] main[data-view="project-queen-margarets-sports-dome"]{display:block}
+[data-page="project-saanich-west-coast-response-centre"] main[data-view="project-saanich-west-coast-response-centre"]{display:block}
+[data-page="project-beecher-bay-west-coast-response-centre"] main[data-view="project-beecher-bay-west-coast-response-centre"]{display:block}
+[data-page="project-williams-lake-bc-hydro-truck-storage"] main[data-view="project-williams-lake-bc-hydro-truck-storage"]{display:block}
+[data-page="project-advance-aerospace-addition"] main[data-view="project-advance-aerospace-addition"]{display:block}
+[data-page="project-axton-fabrication-expansion"] main[data-view="project-axton-fabrication-expansion"]{display:block}
+[data-page="project-greenrock-industrial-commercial-centre"] main[data-view="project-greenrock-industrial-commercial-centre"]{display:block}
+[data-page="project-rj-industrial-commercial-warehousing"] main[data-view="project-rj-industrial-commercial-warehousing"]{display:block}
+[data-page="project-sidney-island-workshop"] main[data-view="project-sidney-island-workshop"]{display:block}
 [data-page="careers"] main[data-view="careers"]{display:block}
 [data-page="company"] main[data-view="company"]{display:block}
 [data-page="contact"] main[data-view="contact"]{display:block}
@@ -1053,7 +1064,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 }
 /* Why Ferro: three reason blocks (copy beside photo, alternating), process icons, warranty in the labour block */
 .wf-hero-img:not(.wf-wrap){width:100%;height:clamp(420px,56.25vw,82svh)}
-.wf-blocks{--side:max(var(--inner),(100% - 1200px) / 2);display:flex;flex-direction:column;gap:24px;margin-top:100px}
+.wf-blocks{container-type:inline-size;width:100%;--side:max(var(--inner),(100cqw - 1200px) / 2);display:flex;flex-direction:column;gap:24px;margin-top:100px}
 /* copy stays in the 1200 column; the photo runs out to the page edge */
 .wf-block{display:grid;grid-template-columns:calc(var(--side) + 600px) 1fr;background:var(--wf-panel);min-height:480px;overflow:hidden;isolation:isolate}
 .wf-block-flip{grid-template-columns:1fr calc(var(--side) + 600px)}
@@ -1078,6 +1089,75 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .wf-rel-copy .wf-warranty{height:150px}
   .wf-rel-copy .wf-w-num b{font-size:40px}
   .wf-rel-tall .wf-rel-media{min-height:0}
+}
+/* project pages: facts beside the story, then the photo set */
+.x-case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.x-case-facts{grid-template-columns:1fr;margin:0;border-top:0;padding-top:0}
+.x-case-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.x-case-copy .wf-p{color:rgba(8,27,61,.75)}
+.x-flag-row.left{justify-content:flex-start}
+.x-gallery{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.x-gallery li{aspect-ratio:4/3;overflow:hidden;background:#d6e0f0}
+.x-gallery li:first-child:nth-last-child(odd){grid-column:1 / -1;aspect-ratio:16/7}
+.x-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.wf-intro .wf-eyebrow a{color:inherit;text-decoration:none}
+.x-shelf.fits .x-shelf-nav{visibility:hidden}
+@media (max-width:820px){
+  .x-case{grid-template-columns:1fr;gap:28px}
+  .x-gallery{grid-template-columns:1fr;gap:12px}
+  .x-gallery li:first-child:nth-last-child(odd){aspect-ratio:4/3}
+}
+/* culture film placeholder + testimonials (Company, Careers) */
+.x-film{position:relative;margin:56px auto 0;aspect-ratio:16/9;overflow:hidden;background:var(--navy-900)}
+.x-film > img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
+.x-film-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.x-film-play::after{content:"";position:absolute;left:34px;top:27px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent var(--navy-900)}
+.x-film .wf-note{top:auto;bottom:20px;transform:translateX(-50%)}
+.x-perks{margin-top:56px}
+.x-quotes{list-style:none;margin:40px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.x-quotes li{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;background:var(--mist)}
+.x-quotes blockquote{margin:0;font-family:var(--text);font-size:18px;line-height:1.4;color:var(--navy-900)}
+.x-quotes blockquote::before{content:"\201C";display:block;font-family:var(--display);font-size:44px;line-height:.8;color:#e5a824}
+.x-quotes p{margin:0;font-family:var(--text);font-size:14px;color:rgba(8,27,61,.6)}
+.x-quotes b{display:block;color:var(--navy-900)}
+.x-in{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:5px;background:#fff;margin-top:2px;transition:background .2s}
+.x-in:hover{background:#d9e3f4}
+@media (max-width:820px){
+  .x-film{margin-top:32px}
+  .x-film-play{width:60px;height:60px;margin:-30px 0 0 -30px}
+  .x-film-play::after{left:24px;top:19px;border-width:11px 0 11px 17px}
+  .x-quotes{grid-template-columns:1fr;gap:12px}
+  .x-quotes li{padding:22px}
+}
+.x-form [hidden]{display:none}
+/* contact: General / Quote / Partner switch */
+.x-seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:8px;background:#fff;border:1px solid rgba(8,27,61,.12)}
+.x-seg label{position:relative;cursor:pointer}
+.x-seg input{position:absolute;opacity:0;pointer-events:none}
+.x-seg span{display:grid;place-items:center;height:40px;border-radius:5px;font-family:var(--ui);font-stretch:100%;font-weight:600;font-size:14px;color:rgba(8,27,61,.7);transition:background .25s var(--ease),color .25s}
+.x-seg label:hover span{color:var(--navy-900)}
+.x-seg input:checked + span{background:var(--navy-800);color:#fff}
+.x-seg input:focus-visible + span{outline:2px solid var(--navy-700);outline-offset:2px}
+@media (max-width:820px){ .x-seg span{height:38px;font-size:13px} }
+/* featured case studies (Pre-Construction) */
+.x-studies{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.x-study{display:flex;flex-direction:column;background:var(--mist)}
+.x-study-img{margin:0;aspect-ratio:16/10;overflow:hidden}
+.x-study-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.x-study:hover .x-study-img img{transform:scale(1.03)}
+.x-study-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:32px 32px 36px}
+.x-study-copy .wf-h{color:var(--navy-900);font-size:26px}
+.x-study-copy .wf-p{color:rgba(8,27,61,.7);margin-bottom:8px}
+@media (max-width:820px){
+  .x-studies{grid-template-columns:1fr;gap:16px}
+  .x-study-copy{padding:22px 20px 26px}
+  .x-study-copy .wf-h{font-size:21px}
+}
+@media (min-width:821px) and (max-width:1100px){
+  .wf-block,.wf-block-flip{grid-template-columns:1fr 1fr;min-height:420px}
+  .wf-block-copy{padding:56px 40px 56px var(--side)}
+  .wf-block-flip .wf-block-copy{padding:56px var(--side) 56px 40px}
+  .wf-block .wf-media{min-height:420px}
 }
 /* ---------- phone type scale and home services (last, so it wins) ---------- */
 @media (max-width:820px){
@@ -1162,7 +1242,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
               <li><a data-page="sector-energy-utilities" href="#sector-energy-utilities">Energy &amp; Utilities</a></li>
               <li><a data-page="sector-aviation-transport" href="#sector-aviation-transport">Aviation &amp; Transport</a></li>
               <li><a data-page="sector-public-recreation" href="#sector-public-recreation">Public &amp; Recreation</a></li>
-              <li><a data-page="sector-warehousing-distribution" href="#sector-warehousing-distribution">Warehousing &amp; Distribution</a></li>
+              <li><a data-page="sector-warehousing" href="#sector-warehousing">Warehousing</a></li>
               <li><a data-page="sector-emergency-response" href="#sector-emergency-response">Emergency Response</a></li>
               <li><a data-page="sector-commercial" href="#sector-commercial">Commercial</a></li>
               <li><a data-page="sector-industrial" href="#sector-industrial">Industrial</a></li>
@@ -1246,7 +1326,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       <p class="m-h">FEATURED</p>
       <ul class="m-list"><li><a data-page="projects" href="#projects">Cloverdale</a></li><li><a data-page="projects" href="#projects">White Sturgeon</a></li><li><a data-page="projects" href="#projects">Erco Chemical</a></li><li><a data-page="projects" href="#projects">Kal Tire</a></li><li><a data-page="projects" href="#projects">N Galiano Fire Hall</a></li><li><a data-page="projects" href="#projects">All Projects →</a></li></ul>
       <p class="m-h">SECTORS</p>
-      <ul class="m-list"><li><a data-page="sector-energy-utilities" href="#sector-energy-utilities">Energy &amp; Utilities</a></li><li><a data-page="sector-aviation-transport" href="#sector-aviation-transport">Aviation &amp; Transport</a></li><li><a data-page="sector-public-recreation" href="#sector-public-recreation">Public &amp; Recreation</a></li><li><a data-page="sector-warehousing-distribution" href="#sector-warehousing-distribution">Warehousing &amp; Distribution</a></li><li><a data-page="sector-emergency-response" href="#sector-emergency-response">Emergency Response</a></li><li><a data-page="sector-commercial" href="#sector-commercial">Commercial</a></li><li><a data-page="sector-industrial" href="#sector-industrial">Industrial</a></li><li><a data-page="sector-defence" href="#sector-defence">Defence</a></li></ul>
+      <ul class="m-list"><li><a data-page="sector-energy-utilities" href="#sector-energy-utilities">Energy &amp; Utilities</a></li><li><a data-page="sector-aviation-transport" href="#sector-aviation-transport">Aviation &amp; Transport</a></li><li><a data-page="sector-public-recreation" href="#sector-public-recreation">Public &amp; Recreation</a></li><li><a data-page="sector-warehousing" href="#sector-warehousing">Warehousing</a></li><li><a data-page="sector-emergency-response" href="#sector-emergency-response">Emergency Response</a></li><li><a data-page="sector-commercial" href="#sector-commercial">Commercial</a></li><li><a data-page="sector-industrial" href="#sector-industrial">Industrial</a></li><li><a data-page="sector-defence" href="#sector-defence">Defence</a></li></ul>
     </div></div></div>
   </div>
   <div class="acc" style="--i:2">
@@ -1330,7 +1410,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <figure class="sec-slide" data-i="0" aria-roledescription="slide" aria-label="1 of 8: Energy &amp; Utilities"><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
         <figure class="sec-slide" data-i="1" aria-roledescription="slide" aria-label="2 of 8: Aviation &amp; Transport"><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
         <figure class="sec-slide" data-i="2" aria-roledescription="slide" aria-label="3 of 8: Public &amp; Recreation"><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
-        <figure class="sec-slide" data-i="3" aria-roledescription="slide" aria-label="4 of 8: Warehousing &amp; Distribution"><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+        <figure class="sec-slide" data-i="3" aria-roledescription="slide" aria-label="4 of 8: Warehousing"><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
         <figure class="sec-slide" data-i="4" aria-roledescription="slide" aria-label="5 of 8: Emergency Response"><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
         <figure class="sec-slide" data-i="5" aria-roledescription="slide" aria-label="6 of 8: Commercial"><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
         <figure class="sec-slide" data-i="6" aria-roledescription="slide" aria-label="7 of 8: Industrial"><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
@@ -1340,7 +1420,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <div class="sec-cap" data-i="0"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-energy-utilities.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-energy-utilities" href="#sector-energy-utilities">Energy &amp; Utilities</a></h3></div><p>Substations, utility operations, power infrastructure, and energy facilities, engineered to support critical equipment and demanding site conditions.</p></div>
         <div class="sec-cap" data-i="1"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-aviation-transport.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-aviation-transport" href="#sector-aviation-transport">Aviation &amp; Transport</a></h3></div><p>Large-span hangars, aircraft storage, maintenance facilities, engineered for specialized access and operational requirements.</p></div>
         <div class="sec-cap" data-i="2"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-public-recreation.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-public-recreation" href="#sector-public-recreation">Public &amp; Recreation</a></h3></div><p>Arenas, sports complexes, municipal buildings, and public works facilities designed with functional layouts, open-span spaces, and long-term performance to support community needs and public services.</p></div>
-        <div class="sec-cap" data-i="3"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-warehousing-distribution.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-warehousing-distribution" href="#sector-warehousing-distribution">Warehousing &amp; Distribution</a></h3></div><p>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</p></div>
+        <div class="sec-cap" data-i="3"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-warehousing.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-warehousing" href="#sector-warehousing">Warehousing</a></h3></div><p>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</p></div>
         <div class="sec-cap" data-i="4"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-emergency-response.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-emergency-response" href="#sector-emergency-response">Emergency Response</a></h3></div><p>Fire halls, emergency service facilities, and response centres designed for rapid deployment, specialized equipment access, and dependable operations when communities need them most.</p></div>
         <div class="sec-cap" data-i="5"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-commercial.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-commercial" href="#sector-commercial">Commercial</a></h3></div><p>Commercial buildings, wineries, breweries, and agricultural facilities designed with functional layouts, adaptable designs, efficient construction, and long-term value.</p></div>
         <div class="sec-cap" data-i="6"><div class="sec-cap-h"><img class="sec-ico" src="assets/sector-industrial.svg" width="34" height="30" alt=""><h3><a class="sec-go" data-page="sector-industrial" href="#sector-industrial">Industrial</a></h3></div><p>Manufacturing, industrial operations, and waste and water facilities designed around specialized equipment, demanding operating environments, regulatory requirements, and long-term performance.</p></div>
@@ -1348,7 +1428,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       <div class="sec-ctrl">
         <button class="sec-btn" id="secPrev" aria-label="Previous sector"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M6.5 1.5 1.5 6.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="sec-dots"><button class="sec-dot" data-i="0" aria-label="Show Energy &amp; Utilities"></button><button class="sec-dot" data-i="1" aria-label="Show Aviation &amp; Transport"></button><button class="sec-dot" data-i="2" aria-label="Show Public &amp; Recreation"></button><button class="sec-dot" data-i="3" aria-label="Show Warehousing &amp; Distribution"></button><button class="sec-dot" data-i="4" aria-label="Show Emergency Response"></button><button class="sec-dot" data-i="5" aria-label="Show Commercial"></button><button class="sec-dot" data-i="6" aria-label="Show Industrial"></button><button class="sec-dot" data-i="7" aria-label="Show Defence"></button></div>
+        <div class="sec-dots"><button class="sec-dot" data-i="0" aria-label="Show Energy &amp; Utilities"></button><button class="sec-dot" data-i="1" aria-label="Show Aviation &amp; Transport"></button><button class="sec-dot" data-i="2" aria-label="Show Public &amp; Recreation"></button><button class="sec-dot" data-i="3" aria-label="Show Warehousing"></button><button class="sec-dot" data-i="4" aria-label="Show Emergency Response"></button><button class="sec-dot" data-i="5" aria-label="Show Commercial"></button><button class="sec-dot" data-i="6" aria-label="Show Industrial"></button><button class="sec-dot" data-i="7" aria-label="Show Defence"></button></div>
         <button class="sec-btn" id="secNext" aria-label="Next sector"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
@@ -1360,7 +1440,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <article class="sec-card" aria-label="Energy &amp; Utilities"><div class="sec-img"><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-energy-utilities" href="#sector-energy-utilities">Energy &amp; Utilities</a></h3><img class="sec-ico" src="assets/sector-energy-utilities.svg" width="34" height="30" alt=""></div><p>Substations, utility operations, power infrastructure, and energy facilities, engineered to support critical equipment and demanding site conditions.</p></div></article>
         <article class="sec-card" aria-label="Aviation &amp; Transport"><div class="sec-img"><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-aviation-transport" href="#sector-aviation-transport">Aviation &amp; Transport</a></h3><img class="sec-ico" src="assets/sector-aviation-transport.svg" width="34" height="30" alt=""></div><p>Large-span hangars, aircraft storage, maintenance facilities, engineered for specialized access and operational requirements.</p></div></article>
         <article class="sec-card" aria-label="Public &amp; Recreation"><div class="sec-img"><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-public-recreation" href="#sector-public-recreation">Public &amp; Recreation</a></h3><img class="sec-ico" src="assets/sector-public-recreation.svg" width="34" height="30" alt=""></div><p>Arenas, sports complexes, municipal buildings, and public works facilities designed with functional layouts, open-span spaces, and long-term performance to support community needs and public services.</p></div></article>
-        <article class="sec-card" aria-label="Warehousing &amp; Distribution"><div class="sec-img"><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-warehousing-distribution" href="#sector-warehousing-distribution">Warehousing &amp; Distribution</a></h3><img class="sec-ico" src="assets/sector-warehousing-distribution.svg" width="34" height="30" alt=""></div><p>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</p></div></article>
+        <article class="sec-card" aria-label="Warehousing"><div class="sec-img"><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-warehousing" href="#sector-warehousing">Warehousing</a></h3><img class="sec-ico" src="assets/sector-warehousing.svg" width="34" height="30" alt=""></div><p>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</p></div></article>
         <article class="sec-card" aria-label="Emergency Response"><div class="sec-img"><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-emergency-response" href="#sector-emergency-response">Emergency Response</a></h3><img class="sec-ico" src="assets/sector-emergency-response.svg" width="34" height="30" alt=""></div><p>Fire halls, emergency service facilities, and response centres designed for rapid deployment, specialized equipment access, and dependable operations when communities need them most.</p></div></article>
         <article class="sec-card" aria-label="Commercial"><div class="sec-img"><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-commercial" href="#sector-commercial">Commercial</a></h3><img class="sec-ico" src="assets/sector-commercial.svg" width="34" height="30" alt=""></div><p>Commercial buildings, wineries, breweries, and agricultural facilities designed with functional layouts, adaptable designs, efficient construction, and long-term value.</p></div></article>
         <article class="sec-card" aria-label="Industrial"><div class="sec-img"><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async"></div><div class="sec-txt"><div class="sec-card-h"><h3><a class="sec-go" data-page="sector-industrial" href="#sector-industrial">Industrial</a></h3><img class="sec-ico" src="assets/sector-industrial.svg" width="34" height="30" alt=""></div><p>Manufacturing, industrial operations, and waste and water facilities designed around specialized equipment, demanding operating environments, regulatory requirements, and long-term performance.</p></div></article>
@@ -1404,7 +1484,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 
   <!-- navy: full-bleed banner, then the three reasons -->
   <div class="wf-navy">
-    <figure class="wf-media plx wf-hero-img" data-in style="--d:520"><video class="img" id="wfBanner" src="assets/wf-banner.mp4" poster="assets/wf-banner.jpg" muted loop playsinline preload="metadata" aria-label="Ferro crews at work on steel building sites"></video></figure>
+    <figure class="wf-media plx wf-hero-img" data-in style="--d:520"><video class="img" id="wfBanner" data-banner src="assets/wf-banner.mp4" poster="assets/wf-banner.jpg" muted loop playsinline preload="metadata" aria-label="Ferro crews at work on steel building sites"></video></figure>
 
     <div class="wf-blocks">
       <article class="wf-block" aria-labelledby="wf-b1" data-stagger=".wf-h,.wf-p,.wf-media" data-step="90">
@@ -1450,9 +1530,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <section class="wf-wrap wf-panel wf-panel-flip" aria-labelledby="wf-tech" data-stagger=".wf-h,.wf-p,.wf-panel-media" data-step="90">
       <div class="wf-panel-copy">
         <h2 class="wf-h" id="wf-tech">Technology That Makes<br>the Work Better</h2>
-        <p class="wf-p">We choose technology with a clear purpose: to improve how we plan, manage, and deliver your project. From safety documentation and quality tracking to real-time reporting, our tools help us manage complex requirements and keep everyone informed.</p>
+        <p class="wf-p">We choose technology with a clear purpose: to improve how we plan, manage, and deliver your project. From safety documentation in SiteDocs and quality tracking in Visibuild to real-time reporting, our tools help us manage complex requirements and keep everyone informed.</p>
         <p class="wf-p">We use structured processes and smart digital tools to help track requirements and maintain visibility from the early planning stages through to the final close-out. That means fewer assumptions and clearer, readily available information whenever teams need it.</p>
-        <p class="wf-p">For clients and partners, that means clear project updates, easy access to essential documents, and better visibility into progress. For our team, it means less time on administration and more time solving problems before they affect the build.</p>
       </div>
       <figure class="wf-panel-media wf-media plx"><img class="img" src="assets/wf-tech.jpg" width="1110" height="912" alt="A blue and silver Gescan building with a red entry canopy" loading="lazy" decoding="async"><aside class="wf-note" aria-label="Image suggestion"><p class="wf-note-h"><span class="mask" aria-hidden="true" style="--m:url(assets/camera.svg);width:20px;height:16px"></span><span class="mask wf-note-site" role="img" aria-label="Site." style="--m:url(assets/site.svg);width:37px;height:14px"></span><span class="wf-note-tag">Suggestion</span></p><p>A person on site with an iPad or some representation of project management process</p></aside></figure>
     </section>
@@ -1553,12 +1632,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Williams Lake BC Hydro Truck Storage</button></h3><p class="x-meta">Williams Lake, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Beecher Bay West Coast Response Centre</button></h3><p class="x-meta">Sooke, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Energy &amp; Utilities</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-williams-lake-bc-hydro-truck-storage" href="#project-williams-lake-bc-hydro-truck-storage">Williams Lake BC Hydro Truck Storage</a></h3><p class="x-meta">Williams Lake, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1624,12 +1698,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Williams Lake BC Hydro Truck Storage</button></h3><p class="x-meta">Williams Lake, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-316" data-sectors="aviation-transport" data-service="General Contracting" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Advance Aerospace Addition</button></h3><p class="x-meta">Delta, BC · General Contracting</p></article>
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-williams-lake-bc-hydro-truck-storage" href="#project-williams-lake-bc-hydro-truck-storage">Williams Lake BC Hydro Truck Storage</a></h3><p class="x-meta">Williams Lake, BC</p></article>
+        <article class="x-pcard" data-project="20-316" data-sectors="aviation-transport" data-service="General Contracting" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-advance-aerospace-addition" href="#project-advance-aerospace-addition">Advance Aerospace Addition</a></h3><p class="x-meta">Delta, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1695,12 +1765,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Beecher Bay West Coast Response Centre</button></h3><p class="x-meta">Sooke, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Williams Lake BC Hydro Truck Storage</button></h3><p class="x-meta">Williams Lake, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-cloverdale-ice-sports-complex" href="#project-cloverdale-ice-sports-complex">Cloverdale Ice &amp; Sports Complex</a></h3><p class="x-meta">Surrey, BC</p></article>
+        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-queen-margarets-sports-dome" href="#project-queen-margarets-sports-dome">Queen Margaret’s Sports Dome</a></h3><p class="x-meta">Duncan, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1716,11 +1782,11 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   </section>
 </main>
 
-<main class="wf pg" data-view="sector-warehousing-distribution" aria-labelledby="sx-warehousing-distribution">
+<main class="wf pg" data-view="sector-warehousing" aria-labelledby="sx-warehousing">
   <header class="wf-intro">
-    <img class="sx-ico" src="assets/sector-warehousing-distribution.svg" width="56" height="50" alt="" data-in style="--d:240">
+    <img class="sx-ico" src="assets/sector-warehousing.svg" width="56" height="50" alt="" data-in style="--d:240">
     <p class="eyebrow wf-eyebrow" data-in style="--d:300">Sectors</p>
-    <h1 class="h-xl" id="sx-warehousing-distribution" data-in style="--d:380">Warehousing &amp; Distribution</h1>
+    <h1 class="h-xl" id="sx-warehousing" data-in style="--d:380">Warehousing</h1>
     <p class="wf-lede" data-in style="--d:460">Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</p>
   </header>
 
@@ -1744,10 +1810,10 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     </div>
   </section>
 
-  <section class="x-sec mist" aria-labelledby="sx-warehousing-distribution-svc">
+  <section class="x-sec mist" aria-labelledby="sx-warehousing-svc">
     <div class="x-head" data-stagger=".eyebrow,.h-xl,.wf-p" data-step="70">
       <p class="eyebrow">How we help</p>
-      <h2 class="h-xl" id="sx-warehousing-distribution-svc">Built Around<br>How Goods Move</h2>
+      <h2 class="h-xl" id="sx-warehousing-svc">Built Around<br>How Goods Move</h2>
       <p class="wf-p">From single-tenant warehouses to multi-unit distribution and storage, we deliver steel buildings that support efficient material handling and long-term operations.</p>
     </div>
     <ul class="wf-wrap x-cards" style="--cols:4" data-stagger=".x-card" data-step="90">
@@ -1766,12 +1832,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing-distribution" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Greenrock Industrial Commercial Centre</button></h3><p class="x-meta">Nanaimo, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="13-623" data-sectors="warehousing-distribution commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Warehousing &amp; Distribution</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">RJ Industrial Commercial Warehousing</button></h3><p class="x-meta">Stony Plain, AB · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Warehousing</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+        <article class="x-pcard" data-project="13-623" data-sectors="warehousing commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Warehousing</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-rj-industrial-commercial-warehousing" href="#project-rj-industrial-commercial-warehousing">RJ Industrial Commercial Warehousing</a></h3><p class="x-meta">Stony Plain, AB</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1837,9 +1899,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Beecher Bay West Coast Response Centre</button></h3><p class="x-meta">Sooke, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-vernon-search-and-rescue-centre" href="#project-vernon-search-and-rescue-centre">Vernon Search and Rescue Centre</a></h3><p class="x-meta">Vernon, BC</p></article>
+        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-saanich-west-coast-response-centre" href="#project-saanich-west-coast-response-centre">Saanich West Coast Response Centre</a></h3><p class="x-meta">Sidney, BC</p></article>
+        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-beecher-bay-west-coast-response-centre" href="#project-beecher-bay-west-coast-response-centre">Beecher Bay West Coast Response Centre</a></h3><p class="x-meta">Sooke, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1905,9 +1967,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing-distribution" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Greenrock Industrial Commercial Centre</button></h3><p class="x-meta">Nanaimo, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="13-623" data-sectors="warehousing-distribution commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Warehousing &amp; Distribution</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">RJ Industrial Commercial Warehousing</button></h3><p class="x-meta">Stony Plain, AB · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-324" data-sectors="commercial" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-324-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Sidney Island Workshop</button></h3><p class="x-meta">Sidney Island, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+        <article class="x-pcard" data-project="13-623" data-sectors="warehousing commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-rj-industrial-commercial-warehousing" href="#project-rj-industrial-commercial-warehousing">RJ Industrial Commercial Warehousing</a></h3><p class="x-meta">Stony Plain, AB</p></article>
+        <article class="x-pcard" data-project="21-324" data-sectors="commercial" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-324-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-sidney-island-workshop" href="#project-sidney-island-workshop">Sidney Island Workshop</a></h3><p class="x-meta">Sidney Island, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -1973,12 +2035,8 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       </div>
       
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="18-382" data-sectors="industrial" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Axton Fabrication Expansion</button></h3><p class="x-meta">Delta, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing-distribution" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Greenrock Industrial Commercial Centre</button></h3><p class="x-meta">Nanaimo, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
+        <article class="x-pcard" data-project="18-382" data-sectors="industrial" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-axton-fabrication-expansion" href="#project-axton-fabrication-expansion">Axton Fabrication Expansion</a></h3><p class="x-meta">Delta, BC</p></article>
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -2042,14 +2100,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <div><p class="eyebrow">Projects</p><h2 class="h-xl">The Proof is in<br>Our Projects</h2></div>
         <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
-      <p class="x-flag-row"><span class="x-flag">No projects filed under this sector yet · showing recent work</span></p>
+      <p class="x-flag-row"><span class="x-flag">Projects for this sector to come · Ferro to supply</span></p>
       <div class="x-track" data-stagger=".x-pcard" data-step="70">
-        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Beecher Bay West Coast Response Centre</button></h3><p class="x-meta">Sooke, BC · Supply &amp; Install</p></article>
-        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Williams Lake BC Hydro Truck Storage</button></h3><p class="x-meta">Williams Lake, BC · Supply &amp; Install</p></article>
+        
       </div>
       <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -2065,6 +2118,440 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   </section>
 </main>
 
+<main class="wf pg" data-view="project-cloverdale-ice-sports-complex" aria-labelledby="project-cloverdale-ice-sports-complex-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-cloverdale-ice-sports-complex-t" data-in style="--d:380">Cloverdale Ice &amp; Sports Complex</h1>
+    <p class="wf-lede" data-in style="--d:460">Surrey, BC · Public &amp; Recreation</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/project-feature.jpg" alt="Cloverdale Ice &amp; Sports Complex" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Surrey, BC</dd></div><div><dt>Sector</dt><dd>Public &amp; Recreation</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>9,162 sq ft</dd></div><div><dt>Client</dt><dd>Graham Construction &amp; Engineering Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Project story to come.</p><p class="x-flag-row left"><span class="x-flag">Project write-up · Ferro to supply</span></p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Public &amp; Recreation</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-queen-margarets-sports-dome" href="#project-queen-margarets-sports-dome">Queen Margaret’s Sports Dome</a></h3><p class="x-meta">Duncan, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-vernon-search-and-rescue-centre" aria-labelledby="project-vernon-search-and-rescue-centre-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-vernon-search-and-rescue-centre-t" data-in style="--d:380">Vernon Search and Rescue Centre</h1>
+    <p class="wf-lede" data-in style="--d:460">Vernon, BC · Emergency Response</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-21-378-0.jpg" alt="Vernon Search and Rescue Centre" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Vernon, BC</dd></div><div><dt>Sector</dt><dd>Emergency Response</dd></div><div><dt>Service</dt><dd>Design-Build, Supply &amp; Install</dd></div><div><dt>Size</dt><dd>8,892 sq ft</dd></div><div><dt>Client</dt><dd>Sawchuk Developments Co. Ltd.</dd></div></dl>
+      <div class="x-case-copy"><p class="x-dlg-award">Best Non-Profit Building, Star Building Systems 2025</p><p class="wf-p">Ferro partnered with the construction manager and consultant team at the front end of the project to help the Vernon Search and Rescue Society create a space that uses the benefits of a pre-engineered metal building: a functional building with architectural detail and the economies of a pre-engineered structure. Ferro provided design-assist services to help the consultant team realize their and the owner’s vision for the new facility while keeping the structural budget on track. The building incorporates an offset roof slope over the front two-thirds of the building, a mix of alternate cladding to accentuate its structural features, and offset structural elements with storefront glazing. It won Ferro the 2025 Best Non-Profit Building award from Star Building Systems and is featured on Star’s 2026 corporate calendar.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-21-378-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-378-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-378-3.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-378-4.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Emergency Response</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-saanich-west-coast-response-centre" href="#project-saanich-west-coast-response-centre">Saanich West Coast Response Centre</a></h3><p class="x-meta">Sidney, BC</p></article>
+        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-beecher-bay-west-coast-response-centre" href="#project-beecher-bay-west-coast-response-centre">Beecher Bay West Coast Response Centre</a></h3><p class="x-meta">Sooke, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-queen-margarets-sports-dome" aria-labelledby="project-queen-margarets-sports-dome-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-queen-margarets-sports-dome-t" data-in style="--d:380">Queen Margaret’s Sports Dome</h1>
+    <p class="wf-lede" data-in style="--d:460">Duncan, BC · Public &amp; Recreation</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-21-384-0.jpg" alt="Queen Margaret’s Sports Dome" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Duncan, BC</dd></div><div><dt>Sector</dt><dd>Public &amp; Recreation</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>14,670 sq ft</dd></div><div><dt>Client</dt><dd>Knappett Projects Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Nestled in the community of Duncan on Vancouver Island, the Queen Margaret’s Sports Dome hosts a world-class gymnasium the school uses for basketball, tennis, volleyball and other fitness activities. Four large skylights bring natural light into the space, and an access building provides changerooms and a common space for students to enter and prepare. A post-and-beam canopy with a metal roof brings wood and steel construction together, and we’re proud of how the facility serves the local community.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-21-384-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-384-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-384-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Public &amp; Recreation</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-cloverdale-ice-sports-complex" href="#project-cloverdale-ice-sports-complex">Cloverdale Ice &amp; Sports Complex</a></h3><p class="x-meta">Surrey, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-saanich-west-coast-response-centre" aria-labelledby="project-saanich-west-coast-response-centre-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-saanich-west-coast-response-centre-t" data-in style="--d:380">Saanich West Coast Response Centre</h1>
+    <p class="wf-lede" data-in style="--d:460">Sidney, BC · Emergency Response</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-20-359-0.jpg" alt="Saanich West Coast Response Centre" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Sidney, BC</dd></div><div><dt>Sector</dt><dd>Emergency Response</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>10,764 sq ft</dd></div><div><dt>Client</dt><dd>Durwest Construction Management Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Completed in summer 2021, the WCMRC Saanich facility is an almost exact match to the WCMRC Port Alberni facility. Key features include faux wood-look panels wrapping the east sidewall and north endwall, a canopy over the main entrance, a drive-through covered bay on the south end, and covered exterior stairs to the second-level offices. The facility houses first responders who need to reach spills on BC waters quickly, with all the equipment and materials to contain them and minimize the impact on our environment.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-20-359-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-20-359-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-20-359-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Emergency Response</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-vernon-search-and-rescue-centre" href="#project-vernon-search-and-rescue-centre">Vernon Search and Rescue Centre</a></h3><p class="x-meta">Vernon, BC</p></article>
+        <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-beecher-bay-west-coast-response-centre" href="#project-beecher-bay-west-coast-response-centre">Beecher Bay West Coast Response Centre</a></h3><p class="x-meta">Sooke, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-beecher-bay-west-coast-response-centre" aria-labelledby="project-beecher-bay-west-coast-response-centre-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-beecher-bay-west-coast-response-centre-t" data-in style="--d:380">Beecher Bay West Coast Response Centre</h1>
+    <p class="wf-lede" data-in style="--d:460">Sooke, BC · Emergency Response</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-22-270-0.jpg" alt="Beecher Bay West Coast Response Centre" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Sooke, BC</dd></div><div><dt>Sector</dt><dd>Emergency Response</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>10,768 sq ft</dd></div><div><dt>Client</dt><dd>Durwest Construction Management Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Built in 2022, the WCMRC facility at Beecher Bay added another spill response centre to WCMRC’s network along BC’s west coast, with maintenance bays and office areas for their operations. Ferro designed and supplied the structure, including post-disaster design, roof safety lifelines, aluminum roof curbs and a steel joist and deck mezzanine, plus a structural steel canopy with membrane roofing over the front entrance and a full composite roof and wall package. Our scope also covered supply and installation of aluminum windows, doors, overhead doors and exterior access stairs to the upper offices, which are clad in wood-patterned aluminum panels.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-22-270-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-22-270-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-22-270-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Emergency Response</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-vernon-search-and-rescue-centre" href="#project-vernon-search-and-rescue-centre">Vernon Search and Rescue Centre</a></h3><p class="x-meta">Vernon, BC</p></article>
+        <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-saanich-west-coast-response-centre" href="#project-saanich-west-coast-response-centre">Saanich West Coast Response Centre</a></h3><p class="x-meta">Sidney, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-williams-lake-bc-hydro-truck-storage" aria-labelledby="project-williams-lake-bc-hydro-truck-storage-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-williams-lake-bc-hydro-truck-storage-t" data-in style="--d:380">Williams Lake BC Hydro Truck Storage</h1>
+    <p class="wf-lede" data-in style="--d:460">Williams Lake, BC · Aviation &amp; Transport · Energy &amp; Utilities</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-19-685-0.jpg" alt="Williams Lake BC Hydro Truck Storage" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Williams Lake, BC</dd></div><div><dt>Sector</dt><dd>Aviation &amp; Transport · Energy &amp; Utilities</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>5,292 sq ft</dd></div><div><dt>Client</dt><dd>PCL Constructors Westcoast Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Built in 2020 on an existing BC Hydro site, this facility gives BC Hydro service vehicles year-round conditioned storage. A full composite roof and wall system provides robust insulation and a clean interior liner, and custom timber canopies over the endwall mandoors are integrated with the wall system for seamless weatherproofing. Clearspan frames give uninterrupted access between four service bays with overhead doors, and the columns and cladding step across two elevations to suit the final site grading.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-19-685-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-19-685-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-19-685-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Aviation &amp; Transport</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="20-316" data-sectors="aviation-transport" data-service="General Contracting" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-advance-aerospace-addition" href="#project-advance-aerospace-addition">Advance Aerospace Addition</a></h3><p class="x-meta">Delta, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-advance-aerospace-addition" aria-labelledby="project-advance-aerospace-addition-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-advance-aerospace-addition-t" data-in style="--d:380">Advance Aerospace Addition</h1>
+    <p class="wf-lede" data-in style="--d:460">Delta, BC · Aviation &amp; Transport</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-20-316-0.jpg" alt="Advance Aerospace Addition" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Delta, BC</dd></div><div><dt>Sector</dt><dd>Aviation &amp; Transport</dd></div><div><dt>Service</dt><dd>General Contracting</dd></div><div><dt>Client</dt><dd>Sunjin Aviation c/o Advance Aerospace Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">After completing the general contracting work to expand Advance Aerospace’s warehouse at Boundary Bay Airport, Ferro was contracted to install 400 ft of conduit and tie in to the existing pull box on Ottawa Street, coordinating with BC Hydro to bring three-phase power to the expanded facility.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-20-316-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-20-316-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-20-316-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Aviation &amp; Transport</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-williams-lake-bc-hydro-truck-storage" href="#project-williams-lake-bc-hydro-truck-storage">Williams Lake BC Hydro Truck Storage</a></h3><p class="x-meta">Williams Lake, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-axton-fabrication-expansion" aria-labelledby="project-axton-fabrication-expansion-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-axton-fabrication-expansion-t" data-in style="--d:380">Axton Fabrication Expansion</h1>
+    <p class="wf-lede" data-in style="--d:460">Delta, BC · Industrial</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-18-382-0.jpg" alt="Axton Fabrication Expansion" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Delta, BC</dd></div><div><dt>Sector</dt><dd>Industrial</dd></div><div><dt>Service</dt><dd>Design-Build, Supply &amp; Install</dd></div><div><dt>Size</dt><dd>4,800 sq ft</dd></div><div><dt>Client</dt><dd>Axton Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Ferro partnered with Axton Custom Equipment and Manufacturing to expand their existing facility for growth in welding and fabrication. As a design-build project, we took it from initial concept through permit application and preconstruction to a completed facility: a preload before the foundation and slab, an 80′ × 100′ × 30′ pre-engineered building, mechanical and electrical installation, and supply and installation of two 20-ton cranes and six 1-ton jib cranes. The facility was completed in spring 2019.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-18-382-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-18-382-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-18-382-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Industrial</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-greenrock-industrial-commercial-centre" aria-labelledby="project-greenrock-industrial-commercial-centre-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-greenrock-industrial-commercial-centre-t" data-in style="--d:380">Greenrock Industrial Commercial Centre</h1>
+    <p class="wf-lede" data-in style="--d:460">Nanaimo, BC · Commercial · Industrial · Warehousing</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-21-466-0.jpg" alt="Greenrock Industrial Commercial Centre" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Nanaimo, BC</dd></div><div><dt>Sector</dt><dd>Commercial · Industrial · Warehousing</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>9,537 sq ft</dd></div><div><dt>Client</dt><dd>Saywell Contracting Ltd.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Phase 2 of Greenrock Industrial in Nanaimo was built in 2022 with new commercial office and warehouse space. An energy-saver insulation and vapour barrier system on the roof and walls maximizes insulating value, and steel canopies over the overhead doors and main entrance improve weatherproofing. A full aluminum roof curb and structural support beams carry a rooftop unit with a weathertight seal, and the facade alternates horizontal and vertical corrugated cladding as an architectural feature.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-21-466-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-466-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-466-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Commercial</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="13-623" data-sectors="warehousing commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-rj-industrial-commercial-warehousing" href="#project-rj-industrial-commercial-warehousing">RJ Industrial Commercial Warehousing</a></h3><p class="x-meta">Stony Plain, AB</p></article>
+        <article class="x-pcard" data-project="21-324" data-sectors="commercial" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-324-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-sidney-island-workshop" href="#project-sidney-island-workshop">Sidney Island Workshop</a></h3><p class="x-meta">Sidney Island, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-rj-industrial-commercial-warehousing" aria-labelledby="project-rj-industrial-commercial-warehousing-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-rj-industrial-commercial-warehousing-t" data-in style="--d:380">RJ Industrial Commercial Warehousing</h1>
+    <p class="wf-lede" data-in style="--d:460">Stony Plain, AB · Warehousing · Commercial</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-13-623-0.jpg" alt="RJ Industrial Commercial Warehousing" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Stony Plain, AB</dd></div><div><dt>Sector</dt><dd>Warehousing · Commercial</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Client</dt><dd>Corpex Construction Inc.</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Built in 2014, the RJ Industrial Business Condos provide new commercial office and warehouse space plus a storage building for individual tenants. The main structure uses insulated metal panel wall cladding and a standing seam roof with energy-saver insulation, with full aluminum roof curbs and structural beams carrying rooftop units weathertight. Ferro designed custom architectural buildouts to the front facade with light-gauge framing and insulated metal panels, and the storage building has a mandoor and roll-up door in every bay.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-13-623-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-13-623-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-13-623-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Warehousing</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Warehousing</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
+<main class="wf pg" data-view="project-sidney-island-workshop" aria-labelledby="project-sidney-island-workshop-t">
+  <header class="wf-intro">
+    <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
+    <h1 class="h-xl" id="project-sidney-island-workshop-t" data-in style="--d:380">Sidney Island Workshop</h1>
+    <p class="wf-lede" data-in style="--d:460">Sidney Island, BC · Commercial</p>
+  </header>
+  <div class="wf-navy pg-top">
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/proj-21-324-0.jpg" alt="Sidney Island Workshop" decoding="async"></figure>
+  </div>
+  <section class="x-sec" aria-label="About the project">
+    <div class="wf-wrap x-case" data-stagger=".x-case > *" data-step="90">
+      <dl class="x-dlg-facts x-case-facts"><div><dt>Location</dt><dd>Sidney Island, BC</dd></div><div><dt>Sector</dt><dd>Commercial</dd></div><div><dt>Service</dt><dd>Supply &amp; Install</dd></div><div><dt>Size</dt><dd>1,000 sq ft</dd></div><div><dt>Client</dt><dd>Private owner</dd></div></dl>
+      <div class="x-case-copy"><p class="wf-p">Just off the southeast coast of Vancouver Island, this workshop of just over 1,000 sq ft houses the owner’s specialty equipment. Ferro worked through the design with the client to give the structure three overhead doors and an offset foundation with a partition wall dividing the interior, and supported the special logistics of barging all materials, insulation included, over to Sidney Island.</p><a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-sec mist" aria-label="Photos"><ul class="wf-wrap x-gallery" data-stagger="li" data-step="60"><li><img src="assets/proj-21-324-1.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-324-2.jpg" alt="" loading="lazy" decoding="async"></li><li><img src="assets/proj-21-324-3.jpg" alt="" loading="lazy" decoding="async"></li></ul></section>
+  <section class="x-sec" aria-label="More projects">
+    <div class="x-shelf" data-shelf>
+      <div class="wf-wrap x-shelf-head" data-stagger=".eyebrow,.h-xl,.x-shelf-nav" data-step="70">
+        <div><p class="eyebrow">Projects</p><h2 class="h-xl">More Work in<br>Commercial</h2></div>
+        <div class="x-shelf-nav"><button type="button" data-dir="-1" aria-label="Previous projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Next projects"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      
+      <div class="x-track" data-stagger=".x-pcard" data-step="70">
+        <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+        <article class="x-pcard" data-project="13-623" data-sectors="warehousing commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-rj-industrial-commercial-warehousing" href="#project-rj-industrial-commercial-warehousing">RJ Industrial Commercial Warehousing</a></h3><p class="x-meta">Stony Plain, AB</p></article>
+      </div>
+      <div class="wf-wrap"><a class="btn btn-line" data-page="projects" href="#projects">See Our Work <span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="x-cta" aria-label="Ready to Get Started?">
+    <div class="x-cta-copy" data-stagger=".h-xl,.wf-p,.btn" data-step="80">
+      <h2 class="h-xl">Ready to Get Started?</h2>
+      <p class="wf-p">The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details.</p>
+      <a class="btn btn-solid" data-page="contact" href="#contact">Start The Conversation <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <figure class="wf-media plx"><img class="img" src="assets/wf-labour.jpg" alt="" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+
 <main class="wf pg" data-view="careers" aria-labelledby="car-title">
   <header class="wf-intro">
     <p class="eyebrow wf-eyebrow" data-in style="--d:300">Company</p>
@@ -2072,7 +2559,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <p class="wf-lede" data-in style="--d:460">Meaningful work on impactful projects, with a team that takes ownership of the details.</p>
   </header>
   <div class="wf-navy pg-top">
-    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/co-careers.jpg" width="1600" height="1000" alt="A Ferro crew on a building site" decoding="async"></figure>
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/careers-team.jpg" width="1800" height="960" alt="The Ferro team together in the studio" decoding="async" style="object-position:50% 40%"></figure>
   </div>
 
   <section class="x-sec" aria-labelledby="car-lead">
@@ -2086,6 +2573,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <p class="wf-p">In return, we offer competitive salaries, strong benefits, clear growth opportunities, a supportive team, and meaningful work on impactful projects. If that speaks to you, we’d love to hear from you. Review our current opportunities below and submit your application if you see a role that fits your skills and experience.</p>
       </div>
     </div>
+    <figure class="wf-wrap x-film" data-in><img src="assets/culture-poster.jpg" width="1600" height="900" alt="A Ferro crew member on site" loading="lazy" decoding="async"><span class="x-film-play" aria-hidden="true"></span><aside class="wf-note" aria-label="Video to come"><p class="wf-note-h"><span class="wf-note-tag">Placeholder</span></p><p>Culture video to be supplied by Ferro.</p></aside></figure>
     <ul class="wf-wrap x-perks" data-stagger="li" data-step="60">
       <li><b>Competitive salaries</b>Pay that reflects your skills and experience.</li>
       <li><b>Strong benefits</b>Coverage that looks after you and your family.</li>
@@ -2146,7 +2634,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <p class="wf-lede" data-in style="--d:460">A trusted partner across highly regulated, performance-driven industries since 2005.</p>
   </header>
   <div class="wf-navy pg-top">
-    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/wf-partners-wide.jpg" width="2400" height="1163" alt="Ferro staff and project partners in hard hats and hi-vis vests in a finished concourse" decoding="async"></figure>
+    <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/wf-partners-wide.jpg" width="2400" height="1163" alt="Ferro staff and project partners in hard hats and hi-vis vests in a finished concourse" decoding="async"><aside class="wf-note" aria-label="Image to come"><p class="wf-note-h"><span class="wf-note-tag">Placeholder</span></p><p>Leadership team photo to replace this, once Ferro supplies a hi-res copy.</p></aside></figure>
   </div>
 
   <section class="x-sec" aria-labelledby="co-better">
@@ -2174,35 +2662,32 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       <p class="eyebrow">Leadership</p>
       <h2 class="h-xl" id="co-team">Leadership Built<br>on Experience</h2>
     </div>
-    <p class="x-flag-row"><span class="x-flag">Headshots, titles and bios to come</span></p>
+    <p class="x-flag-row"><span class="x-flag">Headshots, titles, bios and LinkedIn links to come</span></p>
     <ul class="wf-wrap x-people" style="--cols:3" data-stagger=".x-person" data-step="80">
-      <li class="x-person"><div class="x-portrait"><span>M</span></div><h3>Maxime</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p></li>
-      <li class="x-person"><div class="x-portrait"><span>J</span></div><h3>Joel</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p></li>
-      <li class="x-person"><div class="x-portrait"><span>P</span></div><h3>Patrick</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p></li>
+      <li class="x-person"><div class="x-portrait"><span>M</span></div><h3>Maxime Spakowski</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p><a class="x-in" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Maxime Spakowski on LinkedIn (profile link to come)"><img src="assets/linkedin.svg" width="18" height="18" alt=""></a></li>
+      <li class="x-person"><div class="x-portrait"><span>J</span></div><h3>Joel Spakowski</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p><a class="x-in" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Joel Spakowski on LinkedIn (profile link to come)"><img src="assets/linkedin.svg" width="18" height="18" alt=""></a></li>
+      <li class="x-person"><div class="x-portrait"><span>P</span></div><h3>Patrick</h3><p class="x-role">Leadership team</p><p>Has grown alongside Ferro for over 15 years. Short bio to come.</p><a class="x-in" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Patrick on LinkedIn (profile link to come)"><img src="assets/linkedin.svg" width="18" height="18" alt=""></a></li>
     </ul>
   </section>
 
-  <section class="x-sec" aria-labelledby="co-network">
-    <div class="wf-wrap x-lead x-lead-map">
-      <div class="x-lead-h" data-stagger=".eyebrow,.h-xl,.wf-p,.btn" data-step="70">
-        <p class="eyebrow">Installation partners</p>
-        <h2 class="h-xl" id="co-network">Our Installation<br>Partner Network</h2>
-        <p class="wf-p">Our work doesn’t end at planning and supply. We work with a network of trusted installers and other professionals who understand our systems, know the documentation requirements, and share our expectations for safe, efficient execution. This network helps us support projects across sectors and locations throughout Western Canada, from initial planning to final installation.</p>
-        <a class="btn btn-navy" data-page="contact" href="#contact">Get In Touch <span class="arr"></span></a>
+  <section class="x-sec" aria-labelledby="co-culture">
+    <div class="wf-wrap x-lead">
+      <div class="x-lead-h" data-stagger=".eyebrow,.h-xl" data-step="70">
+        <p class="eyebrow">Culture</p>
+        <h2 class="h-xl" id="co-culture">The People<br>Behind the Work</h2>
       </div>
-      <div class="x-map" role="img" aria-label="Map of Ferro project locations across British Columbia and Alberta" data-stagger=".x-pin" data-step="60">
-        <span class="x-pin hq" style="left:22.5%;top:75.1%">Surrey (HQ)</span>
-        <span class="x-pin" style="left:48.1%;top:60.1%">Vernon</span>
-        <span class="x-pin" style="left:27.6%;top:34.2%">Williams Lake</span>
-        <span class="x-pin l sm-quiet" style="left:14.7%;top:75.4%">Nanaimo</span>
-        <span class="x-pin" style="left:16.4%;top:80.8%" title="Duncan"></span>
-        <span class="x-pin" style="left:16.2%;top:86.5%" title="Sooke"></span>
-        <span class="x-pin" style="left:18.6%;top:82.6%" title="Sidney"></span>
-        <span class="x-pin" style="left:21.0%;top:76.7%" title="Delta"></span>
-        <span class="x-pin l" style="left:85.7%;top:14.9%">Stony Plain, AB</span>
-        <aside class="wf-note" aria-label="Placeholder"><p class="wf-note-h"><span class="wf-note-tag">Placeholder</span></p><p>Pins show featured project locations. Partner network map to come.</p></aside>
+      <div class="x-lead-b" data-stagger=".wf-p,.btn" data-step="70">
+        <p class="wf-p">Our team is built on technical knowledge, clear communication and ownership of the details. We back each other up, share what we know, and give people room to grow, the same way our leadership grew alongside Ferro.</p>
+        <a class="btn btn-navy" data-page="careers" href="#careers">Careers at Ferro <span class="arr"></span></a>
       </div>
     </div>
+    <p class="x-flag-row"><span class="x-flag">Draft · Ferro to provide notes on culture</span></p>
+    <figure class="wf-wrap x-film" data-in><img src="assets/culture-poster.jpg" width="1600" height="900" alt="A Ferro crew member on site" loading="lazy" decoding="async"><span class="x-film-play" aria-hidden="true"></span><aside class="wf-note" aria-label="Video to come"><p class="wf-note-h"><span class="wf-note-tag">Placeholder</span></p><p>Culture video to be supplied by Ferro.</p></aside></figure>
+    <ul class="wf-wrap x-quotes" data-stagger="li" data-step="80">
+      <li><blockquote>Employee testimonial to come.</blockquote><p><b>Team member</b>Role</p></li>
+      <li><blockquote>Employee testimonial to come.</blockquote><p><b>Team member</b>Role</p></li>
+      <li><blockquote>Employee testimonial to come.</blockquote><p><b>Team member</b>Role</p></li>
+    </ul>
   </section>
 
   <section class="x-sec mist" aria-labelledby="co-certs">
@@ -2248,14 +2733,26 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
           <div><dt>Email</dt><dd><a href="mailto:info@ferrobuildings.com">info@ferrobuildings.com</a></dd></div>
         </dl>
       </div>
-      <form class="x-form" data-form novalidate aria-label="Project enquiry">
+      <form class="x-form" data-form data-kind="general" novalidate aria-label="Contact Ferro">
+        <div class="x-seg full" role="radiogroup" aria-label="What can we help with?">
+          <label><input type="radio" name="kind" value="general" checked><span>General</span></label>
+          <label><input type="radio" name="kind" value="quote"><span>Quote Request</span></label>
+          <label><input type="radio" name="kind" value="partner"><span>Partner Request</span></label>
+        </div>
         <div class="x-field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required><span class="x-err">Please add your name.</span></div>
-        <div class="x-field"><label for="cf-company">Company <i>(optional)</i></label><input id="cf-company" name="company" autocomplete="organization"></div>
+        <div class="x-field" data-for="general quote"><label for="cf-company">Company <i>(optional)</i></label><input id="cf-company" name="company" autocomplete="organization"></div>
+        <div class="x-field" data-for="partner"><label for="cf-pcompany">Company</label><input id="cf-pcompany" name="company" autocomplete="organization" required><span class="x-err">Please add your company.</span></div>
         <div class="x-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required><span class="x-err">Please add a valid email.</span></div>
         <div class="x-field"><label for="cf-phone">Phone <i>(optional)</i></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="x-field"><label for="cf-service">Service</label><select id="cf-service" name="service"><option value="">Not sure yet</option><option>Pre-Engineered Buildings</option><option>Preconstruction Services</option><option>Integrated Systems</option></select></div>
-        <div class="x-field"><label for="cf-sector">Sector</label><select id="cf-sector" name="sector"><option value="">Choose a sector</option><option>Energy &amp; Utilities</option><option>Aviation &amp; Transport</option><option>Public &amp; Recreation</option><option>Warehousing &amp; Distribution</option><option>Emergency Response</option><option>Commercial</option><option>Industrial</option><option>Defence</option><option>Other</option></select></div>
-        <div class="x-field full"><label for="cf-msg">Tell us about your project</label><textarea id="cf-msg" name="message" required placeholder="Location, size, timeline, anything we should know"></textarea><span class="x-err">A few words about the project helps us respond.</span></div>
+        <div class="x-field" data-for="quote"><label for="cf-service">Service</label><select id="cf-service" name="service"><option value="">Not sure yet</option><option>Pre-Engineered Buildings</option><option>Preconstruction Services</option><option>Integrated Systems</option></select></div>
+        <div class="x-field" data-for="quote"><label for="cf-sector">Sector</label><select id="cf-sector" name="sector"><option value="">Choose a sector</option><option>Energy &amp; Utilities</option><option>Aviation &amp; Transport</option><option>Public &amp; Recreation</option><option>Warehousing</option><option>Emergency Response</option><option>Commercial</option><option>Industrial</option><option>Defence</option><option>Other</option></select></div>
+        <div class="x-field" data-for="quote"><label for="cf-loc">Project location</label><input id="cf-loc" name="location" placeholder="City, province" required><span class="x-err">Where is the project?</span></div>
+        <div class="x-field" data-for="quote"><label for="cf-when">Timeline <i>(optional)</i></label><select id="cf-when" name="timeline"><option value="">Not sure yet</option><option>Within 6 months</option><option>6 to 12 months</option><option>More than a year out</option></select></div>
+        <div class="x-field" data-for="partner"><label for="cf-ptype">Partnership type</label><select id="cf-ptype" name="partner_type" required><option value="">Choose one</option><option>Installer / erector</option><option>Supplier or manufacturer</option><option>Consultant or engineer</option><option>General contractor</option><option>Other</option></select><span class="x-err">Please choose one.</span></div>
+        <div class="x-field" data-for="partner"><label for="cf-region">Regions you work in <i>(optional)</i></label><input id="cf-region" name="region" placeholder="e.g. Lower Mainland, Northern BC, Alberta"></div>
+        <div class="x-field full" data-for="general"><label for="cf-msg">How can we help?</label><textarea id="cf-msg" name="message" required></textarea><span class="x-err">Please add a short message.</span></div>
+        <div class="x-field full" data-for="quote"><label for="cf-qmsg">Tell us about your project</label><textarea id="cf-qmsg" name="message" required placeholder="Building use, approximate size, site conditions, anything we should know"></textarea><span class="x-err">A few words about the project helps us respond.</span></div>
+        <div class="x-field full" data-for="partner"><label for="cf-pmsg">Tell us about your company</label><textarea id="cf-pmsg" name="message" required placeholder="Your services, crew size, and the kind of projects you take on"></textarea><span class="x-err">A few words about your company helps us respond.</span></div>
         <div class="x-form-foot full"><p>We’ll reply within one business day.</p><button class="btn btn-navy" type="submit">Send message <span class="arr"></span></button></div>
         <div class="x-done" role="status"><span class="x-check"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m3 9.5 4 4L15 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 class="wf-h">Thanks, we’ve got it.</h3><p class="wf-p">Someone from our team will be in touch within one business day.</p><p class="x-flag">Prototype: the form isn’t connected yet</p></div>
       </form>
@@ -2349,7 +2846,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band" id="is-imp" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/proj-13-623-1.jpg" alt="Insulated metal panel cladding at RJ Industrial Commercial Warehousing" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">01 · Energy performance</p>
+        <p class="eyebrow">Energy performance</p>
         <h2 class="wf-h">Insulated Metal Panels (IMPs)</h2>
         <p class="wf-p">IMPs combine exterior cladding, insulation, and an interior liner in a single panel, giving the envelope the thermal performance it needs to meet energy requirements. We help select profiles, thicknesses, and details to suit the building’s use and energy targets.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the IMP handout <span class="arr"></span></a>
@@ -2358,7 +2855,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band flip" id="is-composite" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/proj-19-685-3.jpg" alt="The composite liner interior of BC Hydro’s Williams Lake truck storage" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">02 · Energy performance</p>
+        <p class="eyebrow">Energy performance</p>
         <h2 class="wf-h">Composite Wall &amp; Roof Systems</h2>
         <p class="wf-p">An alternative route to an energy rating. Composite systems pair metal panels with insulation and liner systems, so the envelope reaches its target while giving teams flexibility on cost, finishes, and installation.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the composite handout <span class="arr"></span></a>
@@ -2367,7 +2864,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band" id="is-hybrid" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/proj-21-378-0.jpg" alt="Vernon Search and Rescue Centre’s two-storey office front" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">03 · Structure</p>
+        <p class="eyebrow">Structure</p>
         <h2 class="wf-h">Hybrid Steel Systems</h2>
         <p class="wf-p">Hybrid systems blend conventional structural steel with the pre-engineered approach during design, so multi-level office or commercial spaces can be attached to, or built into, a pre-engineered building.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the hybrid steel handout <span class="arr"></span></a>
@@ -2376,7 +2873,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band flip" id="is-mezz" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/int-crane-wide.jpg" alt="A steel mezzanine inside a pre-engineered building" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">04 · Space</p>
+        <p class="eyebrow">Space</p>
         <h2 class="wf-h">Mezzanines</h2>
         <p class="wf-p">Mezzanines expand the usable square footage inside the building’s footprint for offices, storage, or equipment platforms, coordinated with the frame from the start so loads, stairs, and clearances work together.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the mezzanine handout <span class="arr"></span></a>
@@ -2385,7 +2882,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band" id="is-cranes" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/proj-18-382-1.jpg" alt="Overhead cranes inside the Axton fabrication facility" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">05 · Material handling</p>
+        <p class="eyebrow">Material handling</p>
         <h2 class="wf-h">Cranes</h2>
         <p class="wf-p">Overhead and jib cranes keep material moving through the building. We design the frame around crane loads and clearances, and can supply and install the crane systems too. For Axton’s fabrication expansion, that meant two 20-ton cranes and six 1-ton jib cranes.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the crane handout <span class="arr"></span></a>
@@ -2394,7 +2891,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <article class="wf-wrap x-band flip" id="is-fall" data-stagger=".wf-media,.x-band-copy > *" data-step="70">
       <figure class="wf-media plx"><img class="img" src="assets/proj-22-270-1.jpg" alt="Beecher Bay West Coast Response Centre" loading="lazy" decoding="async"></figure>
       <div class="x-band-copy">
-        <p class="eyebrow">06 · Safety</p>
+        <p class="eyebrow">Safety</p>
         <h2 class="wf-h">Fall Arrest Systems</h2>
         <p class="wf-p">Roof safety lifelines and anchors give crews safe access for maintenance for the life of the building, planned into the roof system rather than added after the fact.</p>
         <a class="btn btn-line" href="#contact" data-page="contact">Request the fall arrest handout <span class="arr"></span></a>
@@ -2465,6 +2962,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
       <h2 class="h-xl" id="peb-parts">Components Coordinated<br>With Purpose</h2>
       <p class="wf-p">From standard building solutions to more specialized components, we ensure every part of your building is selected for the right reason. That means accounting for the structure’s use, location, operating demands, approval requirements, and other considerations that make it unique.</p>
     </div>
+    <p class="x-flag-row"><span class="x-flag">Photos and components to be confirmed by Ferro</span></p>
     <div class="wf-wrap x-tabs" data-tabs>
       <div class="x-tablist" role="tablist" aria-label="Building components">
         <button class="x-tab" role="tab" aria-selected="true" aria-controls="peb-t1" id="peb-b1">Frame Systems</button>
@@ -2474,26 +2972,26 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <button class="x-tab" role="tab" aria-selected="false" aria-controls="peb-t5" id="peb-b5" tabindex="-1">Site Accessories</button>
       </div>
       <div class="x-panel" role="tabpanel" id="peb-t1" aria-labelledby="peb-b1">
-        <figure class="wf-media"><img class="img" src="assets/broll-1.jpg" alt="A steel frame against a clear blue sky" loading="lazy" decoding="async"></figure>
+        <figure class="wf-media"><img class="img" src="assets/broll-1.jpg" alt="A steel frame against a clear blue sky" decoding="async"></figure>
         <div class="x-panel-copy"><h3 class="wf-h">Frame Systems</h3><p class="wf-p">The frame is your structure’s foundation for performance and safety. We offer a selection of frame solutions manufactured using precise art-frame design software, ensuring you have the perfect frame for your building requirements.</p>
           <div class="x-specs" aria-label="Frame systems offered"><span>RF</span><span>LRFM</span><span>LP2</span><span>GC</span><span>LT</span><span>LRF</span><span>LSS</span><span>LP4</span><span>SSF</span></div></div>
       </div>
       <div class="x-panel" role="tabpanel" id="peb-t2" aria-labelledby="peb-b2" hidden>
-        <figure class="wf-media"><img class="img" src="assets/proj-13-623-1.jpg" alt="Insulated metal wall panels at RJ Industrial Commercial Warehousing" loading="lazy" decoding="async"></figure>
+        <figure class="wf-media"><img class="img" src="assets/proj-13-623-1.jpg" alt="Insulated metal wall panels at RJ Industrial Commercial Warehousing" decoding="async"></figure>
         <div class="x-panel-copy"><h3 class="wf-h">Wall &amp; Roof Panels</h3><p class="wf-p">Wall and roof panels directly impact how your building performs in the field. After thoroughly assessing your building requirements, we deliver solutions that enable easy access, streamline operational flow, and facilitate smoother installation.</p>
           <div class="x-specs" aria-label="Wall panels"><span>Wall: PBR</span><span>Wall: AVP</span></div>
           <div class="x-specs" aria-label="Roof panels"><span>Roof: PBR</span><span>Roof: DoubleLOK</span><span>Roof: BattenLOK</span><span>Roof: SuperLOK</span></div></div>
       </div>
       <div class="x-panel" role="tabpanel" id="peb-t3" aria-labelledby="peb-b3" hidden>
-        <figure class="wf-media"><img class="img" src="assets/wf-quality.jpg" alt="A finished steel building beside a landscaped walkway" loading="lazy" decoding="async"></figure>
+        <figure class="wf-media"><img class="img" src="assets/wf-quality.jpg" alt="A finished steel building beside a landscaped walkway" decoding="async"></figure>
         <div class="x-panel-copy"><h3 class="wf-h">Coatings</h3><p class="wf-p">Coatings play a pivotal role in the performance of steel and aluminum components, especially in demanding environments. We help ensure coating and finishing requirements are met, accounting for durability, exposure, and compliance expectations without adding unnecessary complexity.</p></div>
       </div>
       <div class="x-panel" role="tabpanel" id="peb-t4" aria-labelledby="peb-b4" hidden>
-        <figure class="wf-media"><img class="img" src="assets/int-crane-wide.jpg" alt="Interior with an overhead crane and a mezzanine" loading="lazy" decoding="async"></figure>
+        <figure class="wf-media"><img class="img" src="assets/int-crane-wide.jpg" alt="Interior with an overhead crane and a mezzanine" decoding="async"></figure>
         <div class="x-panel-copy"><h3 class="wf-h">Structural Additions</h3><p class="wf-p">Not every project starts with a blank slate. For additions, expansions, mezzanines, parapets, and other new components that need to connect with existing building systems, we deliver solutions that support today’s performance and tomorrow’s growth while allowing for flexibility to adapt to whatever comes your way.</p></div>
       </div>
       <div class="x-panel" role="tabpanel" id="peb-t5" aria-labelledby="peb-b5" hidden>
-        <figure class="wf-media"><img class="img" src="assets/proj-21-384-0.jpg" alt="A timber canopy over the entrance at Queen Margaret’s Sports Dome" loading="lazy" decoding="async"></figure>
+        <figure class="wf-media"><img class="img" src="assets/proj-21-384-0.jpg" alt="A timber canopy over the entrance at Queen Margaret’s Sports Dome" decoding="async"></figure>
         <div class="x-panel-copy"><h3 class="wf-h">Site Accessories</h3><p class="wf-p">The right accessories help a steel building perform at its best once it’s up and running. We provide roof stanchions, snow guards, gutters, downspouts, canopies, and more to keep your site and structure safe year-round.</p></div>
       </div>
     </div>
@@ -2510,7 +3008,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <li><a class="x-row" data-page="sector-energy-utilities" href="#sector-energy-utilities"><img src="assets/sector-energy-utilities.svg" width="34" height="30" alt=""><span><b>Energy &amp; Utilities</b><span>Substations, utility operations, power infrastructure, and energy facilities, engineered to support critical equipment and demanding site conditions.</span></span><span class="arr" aria-hidden="true"></span></a></li>
         <li><a class="x-row" data-page="sector-aviation-transport" href="#sector-aviation-transport"><img src="assets/sector-aviation-transport.svg" width="34" height="30" alt=""><span><b>Aviation &amp; Transport</b><span>Large-span hangars, aircraft storage, maintenance facilities, engineered for specialized access and operational requirements.</span></span><span class="arr" aria-hidden="true"></span></a></li>
         <li><a class="x-row" data-page="sector-public-recreation" href="#sector-public-recreation"><img src="assets/sector-public-recreation.svg" width="34" height="30" alt=""><span><b>Public &amp; Recreation</b><span>Arenas, sports complexes, municipal buildings, and public works facilities designed with functional layouts, open-span spaces, and long-term performance to support community needs and public services.</span></span><span class="arr" aria-hidden="true"></span></a></li>
-        <li><a class="x-row" data-page="sector-warehousing-distribution" href="#sector-warehousing-distribution"><img src="assets/sector-warehousing-distribution.svg" width="34" height="30" alt=""><span><b>Warehousing &amp; Distribution</b><span>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</span></span><span class="arr" aria-hidden="true"></span></a></li>
+        <li><a class="x-row" data-page="sector-warehousing" href="#sector-warehousing"><img src="assets/sector-warehousing.svg" width="34" height="30" alt=""><span><b>Warehousing</b><span>Warehouses, distribution centres, and logistics facilities designed around efficient material handling, loading access, storage capacity, and streamlined operations.</span></span><span class="arr" aria-hidden="true"></span></a></li>
         <li><a class="x-row" data-page="sector-emergency-response" href="#sector-emergency-response"><img src="assets/sector-emergency-response.svg" width="34" height="30" alt=""><span><b>Emergency Response</b><span>Fire halls, emergency service facilities, and response centres designed for rapid deployment, specialized equipment access, and dependable operations when communities need them most.</span></span><span class="arr" aria-hidden="true"></span></a></li>
         <li><a class="x-row" data-page="sector-commercial" href="#sector-commercial"><img src="assets/sector-commercial.svg" width="34" height="30" alt=""><span><b>Commercial</b><span>Commercial buildings, wineries, breweries, and agricultural facilities designed with functional layouts, adaptable designs, efficient construction, and long-term value.</span></span><span class="arr" aria-hidden="true"></span></a></li>
         <li><a class="x-row" data-page="sector-industrial" href="#sector-industrial"><img src="assets/sector-industrial.svg" width="34" height="30" alt=""><span><b>Industrial</b><span>Manufacturing, industrial operations, and waste and water facilities designed around specialized equipment, demanding operating environments, regulatory requirements, and long-term performance.</span></span><span class="arr" aria-hidden="true"></span></a></li>
@@ -2582,6 +3080,34 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     </div>
   </section>
 
+  <section class="x-sec" aria-labelledby="pre-cases">
+    <div class="x-head" data-stagger=".eyebrow,.h-xl,.wf-p" data-step="70">
+      <p class="eyebrow">Case studies</p>
+      <h2 class="h-xl" id="pre-cases">Pre-Construction<br>in Practice</h2>
+    </div>
+    <p class="x-flag-row"><span class="x-flag">Draft summaries · full case studies to come from Ferro</span></p>
+    <div class="wf-wrap x-studies" data-stagger=".x-study" data-step="100">
+      <article class="x-study">
+        <figure class="x-study-img"><img src="assets/project-feature.jpg" alt="Drone view over the roof of the Cloverdale Ice &amp; Sports Complex" loading="lazy" decoding="async"></figure>
+        <div class="x-study-copy">
+          <p class="x-kicker">Public &amp; Recreation · Surrey, BC</p>
+          <h3 class="wf-h">Cloverdale Ice &amp; Sports Complex</h3>
+          <p class="wf-p">How early involvement in design, systems and sequencing helped shape a 9,162 sq ft steel building for a busy community sports facility.</p>
+          <a class="btn btn-line" data-page="project-cloverdale-ice-sports-complex" href="#project-cloverdale-ice-sports-complex">Read the case study <span class="arr"></span></a>
+        </div>
+      </article>
+      <article class="x-study">
+        <figure class="x-study-img"><img src="assets/proj-19-685-0.jpg" alt="BC Hydro truck storage building in Williams Lake at sunset" loading="lazy" decoding="async"></figure>
+        <div class="x-study-copy">
+          <p class="x-kicker">Energy &amp; Utilities · Early Contractor Involvement</p>
+          <h3 class="wf-h">BC Hydro ECI</h3>
+          <p class="wf-p">Working alongside BC Hydro from the earliest stages to resolve complex requirements before design was locked in.</p>
+          <a class="btn btn-line" data-page="project-williams-lake-bc-hydro-truck-storage" href="#project-williams-lake-bc-hydro-truck-storage">Read the case study <span class="arr"></span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="x-sec mist" aria-labelledby="pre-custom">
     <article class="wf-wrap x-band" data-stagger=".wf-media,.eyebrow,.wf-h,.wf-p" data-step="80">
       <figure class="wf-media plx"><img class="img" src="assets/proj-18-382-1.jpg" alt="Overhead cranes inside the Axton fabrication facility" loading="lazy" decoding="async"></figure>
@@ -2611,27 +3137,27 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     <p class="wf-lede" data-in style="--d:460">Spill response centres, sports domes, hangars, fabrication shops and more: pre-engineered metal buildings we’ve designed, supplied, and installed across British Columbia and Alberta.</p>
   </header>
   <div class="wf-navy pg-top">
-    <figure class="wf-wrap wf-media plx pg-banner short" data-in style="--d:520"><img class="img" src="assets/project-feature.jpg" width="1600" height="900" alt="Drone view over the roof of the Cloverdale Ice &amp; Sports Complex" decoding="async"></figure>
+    <figure class="wf-wrap wf-media plx pg-banner short" data-in style="--d:520"><video class="img" data-banner src="assets/projects-banner.mp4" poster="assets/projects-banner.jpg" muted loop playsinline preload="metadata" aria-label="Drone footage of steel buildings Ferro has delivered"></video></figure>
   </div>
 
   <section class="x-sec tight" aria-label="All projects">
     <div class="wf-wrap x-filters" role="group" aria-label="Filter projects" data-filters>
-      <label class="x-select"><span class="sr">Sector</span><select data-filter="sector"><option value="">Sector: All</option><option value="energy-utilities">Energy &amp; Utilities</option><option value="aviation-transport">Aviation &amp; Transport</option><option value="public-recreation">Public &amp; Recreation</option><option value="warehousing-distribution">Warehousing &amp; Distribution</option><option value="emergency-response">Emergency Response</option><option value="commercial">Commercial</option><option value="industrial">Industrial</option></select></label><label class="x-select"><span class="sr">Service</span><select data-filter="service"><option value="">Service: All</option><option value="Design-Build">Design-Build</option><option value="General Contracting">General Contracting</option><option value="Supply &amp; Install">Supply &amp; Install</option></select></label><label class="x-select"><span class="sr">Location</span><select data-filter="prov"><option value="">Location: All</option><option value="AB">Alberta</option><option value="BC">British Columbia</option></select></label>
+      <label class="x-select"><span class="sr">Sector</span><select data-filter="sector"><option value="">Sector: All</option><option value="energy-utilities">Energy &amp; Utilities</option><option value="aviation-transport">Aviation &amp; Transport</option><option value="public-recreation">Public &amp; Recreation</option><option value="warehousing">Warehousing</option><option value="emergency-response">Emergency Response</option><option value="commercial">Commercial</option><option value="industrial">Industrial</option></select></label><label class="x-select"><span class="sr">Location</span><select data-filter="prov"><option value="">Location: All</option><option value="AB">Alberta</option><option value="BC">British Columbia</option></select></label>
       <span class="x-count" aria-live="polite" data-count>11 projects</span>
       <button class="x-clear" type="button" data-clear hidden>Clear</button>
     </div>
     <div class="wf-wrap x-grid" data-grid data-stagger=".x-pcard" data-step="50">
-      <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Cloverdale Ice &amp; Sports Complex</button></h3><p class="x-meta">Surrey, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Vernon Search and Rescue Centre</button></h3><p class="x-meta">Vernon, BC · Design-Build, Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Queen Margaret’s Sports Dome</button></h3><p class="x-meta">Duncan, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Saanich West Coast Response Centre</button></h3><p class="x-meta">Sidney, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Beecher Bay West Coast Response Centre</button></h3><p class="x-meta">Sooke, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Williams Lake BC Hydro Truck Storage</button></h3><p class="x-meta">Williams Lake, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="20-316" data-sectors="aviation-transport" data-service="General Contracting" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Advance Aerospace Addition</button></h3><p class="x-meta">Delta, BC · General Contracting</p></article>
-      <article class="x-pcard" data-project="18-382" data-sectors="industrial" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Axton Fabrication Expansion</button></h3><p class="x-meta">Delta, BC · Design-Build, Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing-distribution" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Greenrock Industrial Commercial Centre</button></h3><p class="x-meta">Nanaimo, BC · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="13-623" data-sectors="warehousing-distribution commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Warehousing &amp; Distribution</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">RJ Industrial Commercial Warehousing</button></h3><p class="x-meta">Stony Plain, AB · Supply &amp; Install</p></article>
-      <article class="x-pcard" data-project="21-324" data-sectors="commercial" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-324-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><button class="x-open" type="button" aria-haspopup="dialog">Sidney Island Workshop</button></h3><p class="x-meta">Sidney Island, BC · Supply &amp; Install</p></article>
+      <article class="x-pcard" data-project="21-437" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/project-feature.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-cloverdale-ice-sports-complex" href="#project-cloverdale-ice-sports-complex">Cloverdale Ice &amp; Sports Complex</a></h3><p class="x-meta">Surrey, BC</p></article>
+      <article class="x-pcard" data-project="21-378" data-sectors="emergency-response" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-21-378-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-vernon-search-and-rescue-centre" href="#project-vernon-search-and-rescue-centre">Vernon Search and Rescue Centre</a></h3><p class="x-meta">Vernon, BC</p></article>
+      <article class="x-pcard" data-project="21-384" data-sectors="public-recreation" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Public &amp; Recreation</span><img src="assets/proj-21-384-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-queen-margarets-sports-dome" href="#project-queen-margarets-sports-dome">Queen Margaret’s Sports Dome</a></h3><p class="x-meta">Duncan, BC</p></article>
+      <article class="x-pcard" data-project="20-359" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-20-359-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-saanich-west-coast-response-centre" href="#project-saanich-west-coast-response-centre">Saanich West Coast Response Centre</a></h3><p class="x-meta">Sidney, BC</p></article>
+      <article class="x-pcard" data-project="22-270" data-sectors="emergency-response" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Emergency Response</span><img src="assets/proj-22-270-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-beecher-bay-west-coast-response-centre" href="#project-beecher-bay-west-coast-response-centre">Beecher Bay West Coast Response Centre</a></h3><p class="x-meta">Sooke, BC</p></article>
+      <article class="x-pcard" data-project="19-685" data-sectors="aviation-transport energy-utilities" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-19-685-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-williams-lake-bc-hydro-truck-storage" href="#project-williams-lake-bc-hydro-truck-storage">Williams Lake BC Hydro Truck Storage</a></h3><p class="x-meta">Williams Lake, BC</p></article>
+      <article class="x-pcard" data-project="20-316" data-sectors="aviation-transport" data-service="General Contracting" data-prov="BC"><div class="x-thumb"><span class="x-chip">Aviation &amp; Transport</span><img src="assets/proj-20-316-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-advance-aerospace-addition" href="#project-advance-aerospace-addition">Advance Aerospace Addition</a></h3><p class="x-meta">Delta, BC</p></article>
+      <article class="x-pcard" data-project="18-382" data-sectors="industrial" data-service="Design-Build, Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Industrial</span><img src="assets/proj-18-382-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-axton-fabrication-expansion" href="#project-axton-fabrication-expansion">Axton Fabrication Expansion</a></h3><p class="x-meta">Delta, BC</p></article>
+      <article class="x-pcard" data-project="21-466" data-sectors="commercial industrial warehousing" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-466-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-greenrock-industrial-commercial-centre" href="#project-greenrock-industrial-commercial-centre">Greenrock Industrial Commercial Centre</a></h3><p class="x-meta">Nanaimo, BC</p></article>
+      <article class="x-pcard" data-project="13-623" data-sectors="warehousing commercial" data-service="Supply &amp; Install" data-prov="AB"><div class="x-thumb"><span class="x-chip">Warehousing</span><img src="assets/proj-13-623-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-rj-industrial-commercial-warehousing" href="#project-rj-industrial-commercial-warehousing">RJ Industrial Commercial Warehousing</a></h3><p class="x-meta">Stony Plain, AB</p></article>
+      <article class="x-pcard" data-project="21-324" data-sectors="commercial" data-service="Supply &amp; Install" data-prov="BC"><div class="x-thumb"><span class="x-chip">Commercial</span><img src="assets/proj-21-324-0.jpg" alt="" loading="lazy" decoding="async"></div><h3><a class="x-open" data-page="project-sidney-island-workshop" href="#project-sidney-island-workshop">Sidney Island Workshop</a></h3><p class="x-meta">Sidney Island, BC</p></article>
       <p class="x-empty" hidden>No projects match those filters yet.</p>
     </div>
   </section>
@@ -2687,27 +3213,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   </form>
 </dialog>
 
-<!-- project details: opened from any project card -->
-<dialog class="x-dlg" id="prjDlg" aria-labelledby="prjDlgTitle">
-  <div class="x-dlg-in">
-    <button class="x-dlg-x" type="button" data-close aria-label="Close project details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <figure class="x-dlg-img"><img alt="" data-f="img"><div class="x-dlg-thumbs" data-thumbs></div></figure>
-    <div class="x-dlg-copy">
-      <p class="x-kicker" data-f="sectors"></p>
-      <h2 class="h-xl" id="prjDlgTitle" data-f="name"></h2>
-      <dl class="x-dlg-facts">
-        <div><dt>Location</dt><dd data-f="loc"></dd></div>
-        <div><dt>Service</dt><dd data-f="service"></dd></div>
-        <div data-f-wrap="size"><dt>Size</dt><dd data-f="size"></dd></div>
-        <div><dt>Client</dt><dd data-f="client"></dd></div>
-      </dl>
-      <p class="x-dlg-award" data-f-wrap="award"><span data-f="award"></span></p>
-      <p class="wf-p" data-f="desc"></p>
-      <a class="btn btn-navy" data-page="contact" href="#contact">Start a similar project <span class="arr"></span></a>
-    </div>
-  </div>
-</dialog>
-<script type="application/json" id="projectData">{"21-437": {"id": "21-437", "name": "Cloverdale Ice & Sports Complex", "sectors": ["public-recreation"], "service": "Supply & Install", "client": "Graham Construction & Engineering Inc.", "city": "Surrey", "prov": "BC", "size": "9,162", "img": "project-feature.jpg", "desc": "", "gallery": ["project-feature.jpg"], "real": true, "sectorNames": ["Public & Recreation"]}, "21-378": {"id": "21-378", "name": "Vernon Search and Rescue Centre", "sectors": ["emergency-response"], "service": "Design-Build, Supply & Install", "client": "Sawchuk Developments Co. Ltd.", "city": "Vernon", "prov": "BC", "size": "8,892", "img": "proj-21-378-0.jpg", "award": "Best Non-Profit Building, Star Building Systems 2025", "desc": "Ferro partnered with the construction manager and consultant team at the front end of the project to help the Vernon Search and Rescue Society create a space that uses the benefits of a pre-engineered metal building: a functional building with architectural detail and the economies of a pre-engineered structure. Ferro provided design-assist services to help the consultant team realize their and the owner’s vision for the new facility while keeping the structural budget on track. The building incorporates an offset roof slope over the front two-thirds of the building, a mix of alternate cladding to accentuate its structural features, and offset structural elements with storefront glazing. It won Ferro the 2025 Best Non-Profit Building award from Star Building Systems and is featured on Star’s 2026 corporate calendar.", "gallery": ["proj-21-378-0.jpg", "proj-21-378-1.jpg", "proj-21-378-2.jpg", "proj-21-378-3.jpg", "proj-21-378-4.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "21-384": {"id": "21-384", "name": "Queen Margaret’s Sports Dome", "sectors": ["public-recreation"], "service": "Supply & Install", "client": "Knappett Projects Inc.", "city": "Duncan", "prov": "BC", "size": "14,670", "img": "proj-21-384-0.jpg", "desc": "Nestled in the community of Duncan on Vancouver Island, the Queen Margaret’s Sports Dome hosts a world-class gymnasium the school uses for basketball, tennis, volleyball and other fitness activities. Four large skylights bring natural light into the space, and an access building provides changerooms and a common space for students to enter and prepare. A post-and-beam canopy with a metal roof brings wood and steel construction together, and we’re proud of how the facility serves the local community.", "gallery": ["proj-21-384-0.jpg", "proj-21-384-1.jpg", "proj-21-384-2.jpg", "proj-21-384-3.jpg"], "real": true, "sectorNames": ["Public & Recreation"]}, "20-359": {"id": "20-359", "name": "Saanich West Coast Response Centre", "sectors": ["emergency-response"], "service": "Supply & Install", "client": "Durwest Construction Management Inc.", "city": "Sidney", "prov": "BC", "size": "10,764", "img": "proj-20-359-0.jpg", "desc": "Completed in summer 2021, the WCMRC Saanich facility is an almost exact match to the WCMRC Port Alberni facility. Key features include faux wood-look panels wrapping the east sidewall and north endwall, a canopy over the main entrance, a drive-through covered bay on the south end, and covered exterior stairs to the second-level offices. The facility houses first responders who need to reach spills on BC waters quickly, with all the equipment and materials to contain them and minimize the impact on our environment.", "gallery": ["proj-20-359-0.jpg", "proj-20-359-1.jpg", "proj-20-359-2.jpg", "proj-20-359-3.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "22-270": {"id": "22-270", "name": "Beecher Bay West Coast Response Centre", "sectors": ["emergency-response"], "service": "Supply & Install", "client": "Durwest Construction Management Inc.", "city": "Sooke", "prov": "BC", "size": "10,768", "img": "proj-22-270-0.jpg", "desc": "Built in 2022, the WCMRC facility at Beecher Bay added another spill response centre to WCMRC’s network along BC’s west coast, with maintenance bays and office areas for their operations. Ferro designed and supplied the structure, including post-disaster design, roof safety lifelines, aluminum roof curbs and a steel joist and deck mezzanine, plus a structural steel canopy with membrane roofing over the front entrance and a full composite roof and wall package. Our scope also covered supply and installation of aluminum windows, doors, overhead doors and exterior access stairs to the upper offices, which are clad in wood-patterned aluminum panels.", "gallery": ["proj-22-270-0.jpg", "proj-22-270-1.jpg", "proj-22-270-2.jpg", "proj-22-270-3.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "19-685": {"id": "19-685", "name": "Williams Lake BC Hydro Truck Storage", "sectors": ["aviation-transport", "energy-utilities"], "service": "Supply & Install", "client": "PCL Constructors Westcoast Inc.", "city": "Williams Lake", "prov": "BC", "size": "5,292", "img": "proj-19-685-0.jpg", "desc": "Built in 2020 on an existing BC Hydro site, this facility gives BC Hydro service vehicles year-round conditioned storage. A full composite roof and wall system provides robust insulation and a clean interior liner, and custom timber canopies over the endwall mandoors are integrated with the wall system for seamless weatherproofing. Clearspan frames give uninterrupted access between four service bays with overhead doors, and the columns and cladding step across two elevations to suit the final site grading.", "gallery": ["proj-19-685-0.jpg", "proj-19-685-1.jpg", "proj-19-685-2.jpg", "proj-19-685-3.jpg"], "real": true, "sectorNames": ["Aviation & Transport", "Energy & Utilities"]}, "20-316": {"id": "20-316", "name": "Advance Aerospace Addition", "sectors": ["aviation-transport"], "service": "General Contracting", "client": "Sunjin Aviation c/o Advance Aerospace Inc.", "city": "Delta", "prov": "BC", "size": "", "img": "proj-20-316-0.jpg", "desc": "After completing the general contracting work to expand Advance Aerospace’s warehouse at Boundary Bay Airport, Ferro was contracted to install 400 ft of conduit and tie in to the existing pull box on Ottawa Street, coordinating with BC Hydro to bring three-phase power to the expanded facility.", "gallery": ["proj-20-316-0.jpg", "proj-20-316-1.jpg", "proj-20-316-2.jpg", "proj-20-316-3.jpg"], "real": true, "sectorNames": ["Aviation & Transport"]}, "18-382": {"id": "18-382", "name": "Axton Fabrication Expansion", "sectors": ["industrial"], "service": "Design-Build, Supply & Install", "client": "Axton Inc.", "city": "Delta", "prov": "BC", "size": "4,800", "img": "proj-18-382-0.jpg", "desc": "Ferro partnered with Axton Custom Equipment and Manufacturing to expand their existing facility for growth in welding and fabrication. As a design-build project, we took it from initial concept through permit application and preconstruction to a completed facility: a preload before the foundation and slab, an 80′ × 100′ × 30′ pre-engineered building, mechanical and electrical installation, and supply and installation of two 20-ton cranes and six 1-ton jib cranes. The facility was completed in spring 2019.", "gallery": ["proj-18-382-0.jpg", "proj-18-382-1.jpg", "proj-18-382-2.jpg", "proj-18-382-3.jpg"], "real": true, "sectorNames": ["Industrial"]}, "21-466": {"id": "21-466", "name": "Greenrock Industrial Commercial Centre", "sectors": ["commercial", "industrial", "warehousing-distribution"], "service": "Supply & Install", "client": "Saywell Contracting Ltd.", "city": "Nanaimo", "prov": "BC", "size": "9,537", "img": "proj-21-466-0.jpg", "desc": "Phase 2 of Greenrock Industrial in Nanaimo was built in 2022 with new commercial office and warehouse space. An energy-saver insulation and vapour barrier system on the roof and walls maximizes insulating value, and steel canopies over the overhead doors and main entrance improve weatherproofing. A full aluminum roof curb and structural support beams carry a rooftop unit with a weathertight seal, and the facade alternates horizontal and vertical corrugated cladding as an architectural feature.", "gallery": ["proj-21-466-0.jpg", "proj-21-466-1.jpg", "proj-21-466-2.jpg", "proj-21-466-3.jpg"], "real": true, "sectorNames": ["Commercial", "Industrial", "Warehousing & Distribution"]}, "13-623": {"id": "13-623", "name": "RJ Industrial Commercial Warehousing", "sectors": ["warehousing-distribution", "commercial"], "service": "Supply & Install", "client": "Corpex Construction Inc.", "city": "Stony Plain", "prov": "AB", "size": "", "img": "proj-13-623-0.jpg", "desc": "Built in 2014, the RJ Industrial Business Condos provide new commercial office and warehouse space plus a storage building for individual tenants. The main structure uses insulated metal panel wall cladding and a standing seam roof with energy-saver insulation, with full aluminum roof curbs and structural beams carrying rooftop units weathertight. Ferro designed custom architectural buildouts to the front facade with light-gauge framing and insulated metal panels, and the storage building has a mandoor and roll-up door in every bay.", "gallery": ["proj-13-623-0.jpg", "proj-13-623-1.jpg", "proj-13-623-2.jpg", "proj-13-623-3.jpg"], "real": true, "sectorNames": ["Warehousing & Distribution", "Commercial"]}, "21-324": {"id": "21-324", "name": "Sidney Island Workshop", "sectors": ["commercial"], "service": "Supply & Install", "client": "Private owner", "city": "Sidney Island", "prov": "BC", "size": "1,000", "img": "proj-21-324-0.jpg", "desc": "Just off the southeast coast of Vancouver Island, this workshop of just over 1,000 sq ft houses the owner’s specialty equipment. Ferro worked through the design with the client to give the structure three overhead doors and an offset foundation with a partition wall dividing the interior, and supported the special logistics of barging all materials, insulation included, over to Sidney Island.", "gallery": ["proj-21-324-0.jpg", "proj-21-324-1.jpg", "proj-21-324-2.jpg", "proj-21-324-3.jpg"], "real": true, "sectorNames": ["Commercial"]}}</script>
+<script type="application/json" id="projectData">{"21-437": {"id": "21-437", "name": "Cloverdale Ice & Sports Complex", "sectors": ["public-recreation"], "service": "Supply & Install", "client": "Graham Construction & Engineering Inc.", "city": "Surrey", "prov": "BC", "size": "9,162", "img": "project-feature.jpg", "desc": "", "gallery": ["project-feature.jpg"], "real": true, "sectorNames": ["Public & Recreation"]}, "21-378": {"id": "21-378", "name": "Vernon Search and Rescue Centre", "sectors": ["emergency-response"], "service": "Design-Build, Supply & Install", "client": "Sawchuk Developments Co. Ltd.", "city": "Vernon", "prov": "BC", "size": "8,892", "img": "proj-21-378-0.jpg", "award": "Best Non-Profit Building, Star Building Systems 2025", "desc": "Ferro partnered with the construction manager and consultant team at the front end of the project to help the Vernon Search and Rescue Society create a space that uses the benefits of a pre-engineered metal building: a functional building with architectural detail and the economies of a pre-engineered structure. Ferro provided design-assist services to help the consultant team realize their and the owner’s vision for the new facility while keeping the structural budget on track. The building incorporates an offset roof slope over the front two-thirds of the building, a mix of alternate cladding to accentuate its structural features, and offset structural elements with storefront glazing. It won Ferro the 2025 Best Non-Profit Building award from Star Building Systems and is featured on Star’s 2026 corporate calendar.", "gallery": ["proj-21-378-0.jpg", "proj-21-378-1.jpg", "proj-21-378-2.jpg", "proj-21-378-3.jpg", "proj-21-378-4.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "21-384": {"id": "21-384", "name": "Queen Margaret’s Sports Dome", "sectors": ["public-recreation"], "service": "Supply & Install", "client": "Knappett Projects Inc.", "city": "Duncan", "prov": "BC", "size": "14,670", "img": "proj-21-384-0.jpg", "desc": "Nestled in the community of Duncan on Vancouver Island, the Queen Margaret’s Sports Dome hosts a world-class gymnasium the school uses for basketball, tennis, volleyball and other fitness activities. Four large skylights bring natural light into the space, and an access building provides changerooms and a common space for students to enter and prepare. A post-and-beam canopy with a metal roof brings wood and steel construction together, and we’re proud of how the facility serves the local community.", "gallery": ["proj-21-384-0.jpg", "proj-21-384-1.jpg", "proj-21-384-2.jpg", "proj-21-384-3.jpg"], "real": true, "sectorNames": ["Public & Recreation"]}, "20-359": {"id": "20-359", "name": "Saanich West Coast Response Centre", "sectors": ["emergency-response"], "service": "Supply & Install", "client": "Durwest Construction Management Inc.", "city": "Sidney", "prov": "BC", "size": "10,764", "img": "proj-20-359-0.jpg", "desc": "Completed in summer 2021, the WCMRC Saanich facility is an almost exact match to the WCMRC Port Alberni facility. Key features include faux wood-look panels wrapping the east sidewall and north endwall, a canopy over the main entrance, a drive-through covered bay on the south end, and covered exterior stairs to the second-level offices. The facility houses first responders who need to reach spills on BC waters quickly, with all the equipment and materials to contain them and minimize the impact on our environment.", "gallery": ["proj-20-359-0.jpg", "proj-20-359-1.jpg", "proj-20-359-2.jpg", "proj-20-359-3.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "22-270": {"id": "22-270", "name": "Beecher Bay West Coast Response Centre", "sectors": ["emergency-response"], "service": "Supply & Install", "client": "Durwest Construction Management Inc.", "city": "Sooke", "prov": "BC", "size": "10,768", "img": "proj-22-270-0.jpg", "desc": "Built in 2022, the WCMRC facility at Beecher Bay added another spill response centre to WCMRC’s network along BC’s west coast, with maintenance bays and office areas for their operations. Ferro designed and supplied the structure, including post-disaster design, roof safety lifelines, aluminum roof curbs and a steel joist and deck mezzanine, plus a structural steel canopy with membrane roofing over the front entrance and a full composite roof and wall package. Our scope also covered supply and installation of aluminum windows, doors, overhead doors and exterior access stairs to the upper offices, which are clad in wood-patterned aluminum panels.", "gallery": ["proj-22-270-0.jpg", "proj-22-270-1.jpg", "proj-22-270-2.jpg", "proj-22-270-3.jpg"], "real": true, "sectorNames": ["Emergency Response"]}, "19-685": {"id": "19-685", "name": "Williams Lake BC Hydro Truck Storage", "sectors": ["aviation-transport", "energy-utilities"], "service": "Supply & Install", "client": "PCL Constructors Westcoast Inc.", "city": "Williams Lake", "prov": "BC", "size": "5,292", "img": "proj-19-685-0.jpg", "desc": "Built in 2020 on an existing BC Hydro site, this facility gives BC Hydro service vehicles year-round conditioned storage. A full composite roof and wall system provides robust insulation and a clean interior liner, and custom timber canopies over the endwall mandoors are integrated with the wall system for seamless weatherproofing. Clearspan frames give uninterrupted access between four service bays with overhead doors, and the columns and cladding step across two elevations to suit the final site grading.", "gallery": ["proj-19-685-0.jpg", "proj-19-685-1.jpg", "proj-19-685-2.jpg", "proj-19-685-3.jpg"], "real": true, "sectorNames": ["Aviation & Transport", "Energy & Utilities"]}, "20-316": {"id": "20-316", "name": "Advance Aerospace Addition", "sectors": ["aviation-transport"], "service": "General Contracting", "client": "Sunjin Aviation c/o Advance Aerospace Inc.", "city": "Delta", "prov": "BC", "size": "", "img": "proj-20-316-0.jpg", "desc": "After completing the general contracting work to expand Advance Aerospace’s warehouse at Boundary Bay Airport, Ferro was contracted to install 400 ft of conduit and tie in to the existing pull box on Ottawa Street, coordinating with BC Hydro to bring three-phase power to the expanded facility.", "gallery": ["proj-20-316-0.jpg", "proj-20-316-1.jpg", "proj-20-316-2.jpg", "proj-20-316-3.jpg"], "real": true, "sectorNames": ["Aviation & Transport"]}, "18-382": {"id": "18-382", "name": "Axton Fabrication Expansion", "sectors": ["industrial"], "service": "Design-Build, Supply & Install", "client": "Axton Inc.", "city": "Delta", "prov": "BC", "size": "4,800", "img": "proj-18-382-0.jpg", "desc": "Ferro partnered with Axton Custom Equipment and Manufacturing to expand their existing facility for growth in welding and fabrication. As a design-build project, we took it from initial concept through permit application and preconstruction to a completed facility: a preload before the foundation and slab, an 80′ × 100′ × 30′ pre-engineered building, mechanical and electrical installation, and supply and installation of two 20-ton cranes and six 1-ton jib cranes. The facility was completed in spring 2019.", "gallery": ["proj-18-382-0.jpg", "proj-18-382-1.jpg", "proj-18-382-2.jpg", "proj-18-382-3.jpg"], "real": true, "sectorNames": ["Industrial"]}, "21-466": {"id": "21-466", "name": "Greenrock Industrial Commercial Centre", "sectors": ["commercial", "industrial", "warehousing"], "service": "Supply & Install", "client": "Saywell Contracting Ltd.", "city": "Nanaimo", "prov": "BC", "size": "9,537", "img": "proj-21-466-0.jpg", "desc": "Phase 2 of Greenrock Industrial in Nanaimo was built in 2022 with new commercial office and warehouse space. An energy-saver insulation and vapour barrier system on the roof and walls maximizes insulating value, and steel canopies over the overhead doors and main entrance improve weatherproofing. A full aluminum roof curb and structural support beams carry a rooftop unit with a weathertight seal, and the facade alternates horizontal and vertical corrugated cladding as an architectural feature.", "gallery": ["proj-21-466-0.jpg", "proj-21-466-1.jpg", "proj-21-466-2.jpg", "proj-21-466-3.jpg"], "real": true, "sectorNames": ["Commercial", "Industrial", "Warehousing"]}, "13-623": {"id": "13-623", "name": "RJ Industrial Commercial Warehousing", "sectors": ["warehousing", "commercial"], "service": "Supply & Install", "client": "Corpex Construction Inc.", "city": "Stony Plain", "prov": "AB", "size": "", "img": "proj-13-623-0.jpg", "desc": "Built in 2014, the RJ Industrial Business Condos provide new commercial office and warehouse space plus a storage building for individual tenants. The main structure uses insulated metal panel wall cladding and a standing seam roof with energy-saver insulation, with full aluminum roof curbs and structural beams carrying rooftop units weathertight. Ferro designed custom architectural buildouts to the front facade with light-gauge framing and insulated metal panels, and the storage building has a mandoor and roll-up door in every bay.", "gallery": ["proj-13-623-0.jpg", "proj-13-623-1.jpg", "proj-13-623-2.jpg", "proj-13-623-3.jpg"], "real": true, "sectorNames": ["Warehousing", "Commercial"]}, "21-324": {"id": "21-324", "name": "Sidney Island Workshop", "sectors": ["commercial"], "service": "Supply & Install", "client": "Private owner", "city": "Sidney Island", "prov": "BC", "size": "1,000", "img": "proj-21-324-0.jpg", "desc": "Just off the southeast coast of Vancouver Island, this workshop of just over 1,000 sq ft houses the owner’s specialty equipment. Ferro worked through the design with the client to give the structure three overhead doors and an offset foundation with a partition wall dividing the interior, and supported the special logistics of barging all materials, insulation included, over to Sidney Island.", "gallery": ["proj-21-324-0.jpg", "proj-21-324-1.jpg", "proj-21-324-2.jpg", "proj-21-324-3.jpg"], "real": true, "sectorNames": ["Commercial"]}}</script>
 
 <div class="film" id="film" role="dialog" aria-modal="true" aria-label="Ferro film" hidden>
   <div class="film-top"><button class="film-x" id="filmClose" type="button" aria-label="Close film"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m1.5 1.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
@@ -3039,7 +3545,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 
   /* pages. Built for a host each page has a real URL (window.FERRO_PAGES); on the claude.ai preview they are #home and #why-ferro */
   const PAGES = window.FERRO_PAGES || null;
-  const VIEWS = ["why-ferro", "sector-energy-utilities", "sector-aviation-transport", "sector-public-recreation", "sector-warehousing-distribution", "sector-emergency-response", "sector-commercial", "sector-industrial", "sector-defence", "careers", "company", "contact", "insights", "integrated-systems", "pre-engineered", "preconstruction", "projects"];   // every page but home (build.py fills this in)
+  const VIEWS = ["why-ferro", "sector-energy-utilities", "sector-aviation-transport", "sector-public-recreation", "sector-warehousing", "sector-emergency-response", "sector-commercial", "sector-industrial", "sector-defence", "project-cloverdale-ice-sports-complex", "project-vernon-search-and-rescue-centre", "project-queen-margarets-sports-dome", "project-saanich-west-coast-response-centre", "project-beecher-bay-west-coast-response-centre", "project-williams-lake-bc-hydro-truck-storage", "project-advance-aerospace-addition", "project-axton-fabrication-expansion", "project-greenrock-industrial-commercial-centre", "project-rj-industrial-commercial-warehousing", "project-sidney-island-workshop", "careers", "company", "contact", "insights", "integrated-systems", "pre-engineered", "preconstruction", "projects"];   // every page but home (build.py fills this in)
   const pageNow = () => root.getAttribute('data-page') || 'home';
   const hrefFor = page => PAGES ? PAGES.urls[page] : '#' + page;
   const syncLinks = () => {
@@ -3069,17 +3575,13 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   });
   syncLinks();
 
-  /* Why Ferro banner film: plays while its page is showing and the banner is on screen */
-  const banner = document.getElementById('wfBanner');
-  let bannerVisible = true;
+  /* banner films (Why Ferro, Projects, Careers): each plays while its page is showing and the film is on screen */
+  const banners = [...document.querySelectorAll('video[data-banner]')].map(v => ({v, page: v.closest('[data-view]')?.dataset.view, seen: true}));
   function syncBanner(){
-    if (!banner) return;
-    if (pageNow() === 'why-ferro' && bannerVisible && !reduce) banner.play().catch(() => {}); else banner.pause();
+    banners.forEach(b => { if (b.page === pageNow() && b.seen && !reduce) b.v.play().catch(() => {}); else b.v.pause(); });
   }
-  if (banner){
-    new IntersectionObserver(es => { bannerVisible = es[0].isIntersecting; syncBanner(); }).observe(banner);
-    syncBanner();
-  }
+  banners.forEach(b => new IntersectionObserver(es => { b.seen = es[0].isIntersecting; syncBanner(); }).observe(b.v));
+  syncBanner();
 
   /* featured caret + photo swap (Projects and Company panes) */
   const shots = [...document.querySelectorAll('[data-pane="projects"] .shot')];
@@ -3215,7 +3717,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   document.querySelectorAll('[data-shelf]').forEach(sh => {
     const track = sh.querySelector('.x-track'), [prev, next] = sh.querySelectorAll('.x-shelf-nav button');
     const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + 20 : 300; };
-    const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4; };
+    const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4; sh.classList.toggle('fits', prev.disabled && next.disabled); };
     sh.querySelectorAll('.x-shelf-nav button').forEach(b => b.addEventListener('click', () => track.scrollBy({left: +b.dataset.dir * step() * Math.max(1, Math.floor(track.clientWidth / step()) - 1), behavior: reduce ? 'auto' : 'smooth'})));
     track.addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); new ResizeObserver(sync).observe(track); sync();
   });
@@ -3254,38 +3756,22 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
 
   /* contact form: inline validation, then a thank-you state (not wired to a backend yet) */
   document.querySelectorAll('[data-form]').forEach(form => {
-    const check = f => { const el = f.querySelector('input,textarea,select'); const bad = el.required && !el.checkValidity(); f.classList.toggle('bad', bad); return !bad; };
+    /* General / Quote / Partner: show that form's fields and switch the rest off */
+    const kind = () => {
+      const k = form.querySelector('input[name="kind"]:checked')?.value; if (!k) return;
+      form.dataset.kind = k;
+      form.querySelectorAll('[data-for]').forEach(f => { const on = f.dataset.for.split(' ').includes(k); f.hidden = !on; f.classList.remove('bad'); f.querySelectorAll('input,select,textarea').forEach(el => el.disabled = !on); });
+    };
+    form.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', kind)); kind();
+    const check = f => { const el = f.querySelector('input,textarea,select'); const bad = !el.disabled && el.required && !el.checkValidity(); f.classList.toggle('bad', bad); return !bad; };
     form.querySelectorAll('.x-field').forEach(f => f.addEventListener('focusout', () => { if (f.classList.contains('bad') || f.querySelector(':invalid')) check(f); }));
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const bad = [...form.querySelectorAll('.x-field')].filter(f => !check(f));
+      const bad = [...form.querySelectorAll('.x-field:not([hidden])')].filter(f => !check(f));
       if (bad.length){ bad[0].querySelector('input,textarea,select').focus(); return; }
       form.classList.add('sent'); form.querySelector('.x-done').focus?.();
     });
   });
-
-  /* project details dialog, filled from the project data block */
-  const dlg = document.getElementById('prjDlg'), pdata = JSON.parse(document.getElementById('projectData')?.textContent || '{}');
-  if (dlg){
-    const set = (k, v) => dlg.querySelectorAll(`[data-f="${k}"]`).forEach(el => { if (el.tagName === 'IMG') el.src = v; else el.textContent = v; });
-    const wrap = (k, show) => dlg.querySelectorAll(`[data-f-wrap="${k}"]`).forEach(el => el.hidden = !show);
-    document.addEventListener('click', e => {
-      const b = e.target.closest('.x-open'); if (!b) return;
-      const p = pdata[b.closest('[data-project]').dataset.project]; if (!p) return;
-      set('img', (PAGES ? '/assets/' : 'assets/') + p.img); set('name', p.name); set('sectors', p.sectorNames.join(' · '));
-      set('loc', `${p.city}, ${p.prov}`); set('service', p.service); set('client', p.client); set('size', p.size ? p.size + ' sq ft' : ''); set('award', p.award || '');
-      set('desc', p.desc || 'Project story to come.');
-      wrap('size', !!p.size); wrap('award', !!p.award);
-      const pre = PAGES ? '/assets/' : 'assets/', th = dlg.querySelector('[data-thumbs]'), main = dlg.querySelector('[data-f="img"]');
-      main.alt = p.name; th.replaceChildren(...(p.gallery || []).length > 1 ? p.gallery.map((g, i) => {
-        const t = document.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', `Photo ${i + 1} of ${p.gallery.length}`); t.setAttribute('aria-current', i === 0);
-        t.innerHTML = `<img src="${pre + g}" alt="">`;
-        t.addEventListener('click', () => { main.src = pre + g; th.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b === t)); });
-        return t; }) : []);
-      dlg.showModal(); dlg.scrollTop = 0;
-    });
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]') || e.target.closest('a[data-page]')) dlg.close(); });
-  }
 
   /* newsletter: open from any [data-news-open], check the email, then thank them (not wired to a list yet) */
   const news = document.getElementById('newsDlg');

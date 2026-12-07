@@ -187,7 +187,7 @@
    ]
   ]
  },
- "warehousing-distribution": {
+ "warehousing": {
   "challenges": "Warehousing and logistics operations live and die by throughput. Buildings have to accommodate high stacking, heavy racking loads, dock doors and truck courts, and room to grow, while hitting tight budgets and opening dates. Small layout decisions about column spacing, clear heights, and door placement shape how efficiently the building works for decades.",
   "solutions": "We design pre-engineered buildings around how goods actually move. Clear-span frames and planned bay spacing keep floors open for racking and equipment, loading access and door packages are coordinated early, and the envelope is specified for the conditions inside. The result is a facility that's efficient to build, efficient to run, and ready to expand.",
   "svc_head": [
