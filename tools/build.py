@@ -86,7 +86,7 @@ def card(p, chip=None):
     loc = f'{p["city"]}, {p["prov"]}'
     k = "project-" + pslug(p)
     return (f'<article class="x-pcard" data-project="{p["id"]}" data-sectors="{" ".join(p["sectors"])}" data-service="{html.escape(p["service"])}" data-prov="{p["prov"]}">'
-            f'<div class="x-thumb"><span class="x-chip">{SECTOR_NAMES[sec]}</span><img src="assets/{p["img"]}" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="x-thumb"><img src="assets/{p["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<h3><a class="x-open" data-page="{k}" href="#{k}">{html.escape(p["name"])}</a></h3>'
             f'<p class="x-meta">{loc}</p></article>')
 
