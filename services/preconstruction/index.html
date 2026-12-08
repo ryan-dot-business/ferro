@@ -469,14 +469,7 @@ footer a.foot-logo:hover{background:none;opacity:.85}
 .armed .build.in .col.c0 .media > .img{transform:none}
 .band .copy{will-change:transform,opacity}
 
-/* ---------- page transitions (View Transitions API; browsers without it just load the page) ---------- */
-@view-transition{navigation:auto}
-.nav{view-transition-name:site-nav}
-/* a plain crossfade; the nav stays put */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease}
-::view-transition-group(site-nav){animation:none}
-.vt-arrive [data-in],.vt-arrive .wf-hero-img > .img{transition:none!important}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* ---------- page changes are instant (no view transitions); content still eases in with [data-in] / [data-stagger] ---------- */
 
 /* ---------- views: the preview holds both pages and shows one ---------- */
 main[data-view]:not([data-view="home"]){display:none}
@@ -1955,11 +1948,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     const swap = () => {
       closeAll(); cClose(); root.classList.remove('menu-open');
       if (page === 'home') root.removeAttribute('data-page'); else root.setAttribute('data-page', page);
-      scrollTo(0, 0); if (pendingTo && page === 'home'){ document.getElementById(pendingTo)?.scrollIntoView(); } pendingTo = null; req(); syncBanner();
+      scrollTo({top: 0, behavior: 'instant'}); if (pendingTo && page === 'home'){ document.getElementById(pendingTo)?.scrollIntoView({behavior: 'instant'}); } pendingTo = null; req(); syncBanner();
     };
-    if (document.startViewTransition && !reduce){
-      document.startViewTransition(swap);
-    } else swap();
+    swap();
   }
   document.querySelector('.logo').addEventListener('click', e => {
     if (pageNow() !== 'home') return;            // elsewhere the logo is a link home
