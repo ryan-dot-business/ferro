@@ -1261,6 +1261,9 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .tdlg-tool{padding:22px 20px}
   .tdlg-flow{gap:12px}
 }
+.x-stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.x-stats.three{grid-template-columns:1fr}}
+.x-art-body > ul{margin-top:22px}
 /* case studies: facts strip, outcome stats, quote credit */
 .x-cs-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 auto 56px;padding:22px 0;border-block:1px solid rgba(8,27,61,.12)}
 .x-cs-facts div{padding:0 20px;border-left:1px solid rgba(8,27,61,.12)}
@@ -1491,7 +1494,7 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
         <div class="x-field" data-for="partner"><label for="cf-pcompany">Company</label><input id="cf-pcompany" name="company" autocomplete="organization" required><span class="x-err">Please add your company.</span></div>
         <div class="x-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required><span class="x-err">Please add a valid email.</span></div>
         <div class="x-field"><label for="cf-phone">Phone <i>(optional)</i></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="x-field" data-for="quote"><label for="cf-service">Service</label><select id="cf-service" name="service"><option value="">Not sure yet</option><option>Pre-Engineered Buildings</option><option>Preconstruction Services</option><option>Integrated Systems</option></select></div>
+        <div class="x-field" data-for="quote"><label for="cf-service">Service</label><select id="cf-service" name="service"><option value="">Not sure yet</option><option>Pre-Engineered Buildings</option><option>Pre-Construction Services</option><option>Integrated Systems</option></select></div>
         <div class="x-field" data-for="quote"><label for="cf-sector">Sector</label><select id="cf-sector" name="sector"><option value="">Choose a sector</option><option>Energy &amp; Utilities</option><option>Aviation &amp; Transport</option><option>Public &amp; Recreation</option><option>Warehousing</option><option>Emergency Response</option><option>Commercial</option><option>Industrial</option><option>Defence</option><option>Other</option></select></div>
         <div class="x-field" data-for="quote"><label for="cf-loc">Project location</label><input id="cf-loc" name="location" placeholder="City, province" required><span class="x-err">Where is the project?</span></div>
         <div class="x-field" data-for="quote"><label for="cf-when">Timeline <i>(optional)</i></label><select id="cf-when" name="timeline"><option value="">Not sure yet</option><option>Within 6 months</option><option>6 to 12 months</option><option>More than a year out</option></select></div>
