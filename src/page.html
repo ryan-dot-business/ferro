@@ -1206,6 +1206,24 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
   .tdlg-tool{padding:22px 20px}
   .tdlg-flow{gap:12px}
 }
+/* case studies: facts strip, outcome stats, quote credit */
+.x-cs-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 auto 56px;padding:22px 0;border-block:1px solid rgba(8,27,61,.12)}
+.x-cs-facts div{padding:0 20px;border-left:1px solid rgba(8,27,61,.12)}
+.x-cs-facts div:first-child{padding-left:0;border-left:0}
+.x-cs-facts dt{font-family:var(--ui);font-stretch:100%;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b8820f}
+.x-cs-facts dd{margin:6px 0 0;font-family:var(--text);font-size:15px;line-height:1.35;color:var(--navy-900)}
+.x-art-quote cite{display:block;margin-top:10px;font-family:var(--text);font-style:normal;font-size:14px;color:rgba(8,27,61,.55)}
+.x-cs-stats{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.x-cs-stats li{margin:0!important;padding:20px;background:var(--mist);font-size:14px;line-height:1.35;color:rgba(8,27,61,.65)}
+.x-cs-stats b{display:block;margin-bottom:6px;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.03em;color:var(--navy-900)}
+.x-cs-proj{display:flex;justify-content:center;margin-top:32px}
+@media (max-width:820px){
+  .x-cs-facts{grid-template-columns:1fr 1fr;gap:16px 0;margin-bottom:36px}
+  .x-cs-facts div{padding:0 12px;border-left:0}
+  .x-cs-facts div:nth-child(odd){padding-left:0}
+  .x-cs-stats{grid-template-columns:1fr}
+  .x-cs-stats b{font-size:24px}
+}
 /* ---------- phone type scale and home services (last, so it wins) ---------- */
 @media (max-width:820px){
   .h-xl{font-size:clamp(22px,6.4vw,26px)}
