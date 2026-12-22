@@ -53,6 +53,8 @@ SECTORS = [
 SECTOR_NAMES = {s[0]: s[1] for s in SECTORS}
 SECTOR_COPY = json.loads((src / "sector-copy.json").read_text(encoding="utf-8"))
 PROJECTS = json.loads((src / "projects.json").read_text(encoding="utf-8"))
+# nav-featured projects that only have a page for now (details to come); kept out of the grid and shelves
+FEATURED = json.loads((src / "featured.json").read_text(encoding="utf-8"))
 
 page = (src / "page.html").read_text(encoding="utf-8")
 why_main = (src / "why-ferro.html").read_text(encoding="utf-8").strip()
@@ -176,12 +178,13 @@ for slug, name, img, alt, ph, ctaimg in SECTORS:
     TITLES[key] = plain(name) + SUFFIX
     DESCRIPTIONS[key] = plain(desc)
 
-for p in PROJECTS:
+for p in PROJECTS + FEATURED:
     k = "project-" + pslug(p)
+    loc = f'{p["city"]}, {p["prov"]}' if p.get("city") else ""
     names = " · ".join(SECTOR_NAMES[x] for x in p["sectors"])
-    facts = [("Location", f'{p["city"]}, {p["prov"]}'), ("Sector", names), ("Service", html.escape(p["service"])),
+    facts = [("Location", loc), ("Sector", names), ("Service", html.escape(p["service"])),
              ("Size", f'{p["size"]} sq ft' if p.get("size") else ""), ("Client", html.escape(p["client"]))]
-    dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts if b)
+    dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts if b) or '<div><dt>Project details</dt><dd>Location, sector, size and client to come</dd></div>'
     award = f'<p class="x-dlg-award">{html.escape(p["award"])}</p>' if p.get("award") else ""
     desc = (f'<p class="wf-p">{html.escape(p["desc"])}</p>' if p.get("desc") else
             '<p class="wf-p">Project story to come.</p><p class="x-flag-row left"><span class="x-flag">Project write-up · Ferro to supply</span></p>')
@@ -193,7 +196,7 @@ for p in PROJECTS:
   <header class="wf-intro">
     <p class="eyebrow wf-eyebrow" data-in style="--d:300"><a data-page="projects" href="#projects">Projects</a></p>
     <h1 class="h-xl" id="{k}-t" data-in style="--d:380">{html.escape(p["name"])}</h1>
-    <p class="wf-lede" data-in style="--d:460">{p["city"]}, {p["prov"]} · {names}</p>
+    <p class="wf-lede" data-in style="--d:460">{" · ".join(x for x in (loc, names) if x) or "Project details to come"}</p>
   </header>
   <div class="wf-navy pg-top">
     <figure class="wf-wrap wf-media plx pg-banner" data-in style="--d:520"><img class="img" src="assets/{p["img"]}" alt="{html.escape(p["name"])}" decoding="async"></figure>
@@ -206,13 +209,13 @@ for p in PROJECTS:
   </section>
   {gallery}
   <section class="x-sec" aria-label="More projects">
-    {shelf(p["sectors"][0], exclude=p["id"], head="More Work in<br>" + SECTOR_NAMES[p["sectors"][0]], eyebrow="Projects") if any(p["sectors"][0] in q["sectors"] and q["id"] != p["id"] for q in PROJECTS) else shelf(None, exclude=p["id"], head="More of<br>Our Work")}
+    {shelf(p["sectors"][0], exclude=p["id"], head="More Work in<br>" + SECTOR_NAMES[p["sectors"][0]], eyebrow="Projects") if p["sectors"] and any(p["sectors"][0] in q["sectors"] and q["id"] != p["id"] for q in PROJECTS) else shelf(None, exclude=p["id"], head="More of<br>Our Work")}
   </section>
   <!--@cta h="Ready to Get Started?" p="The sooner we understand your project, the more value we can bring to it. Get in touch with our team today to discuss the details." btn="Start The Conversation" img="wf-labour.jpg" -->
 </main>'''
     URLS[k] = f"/projects/{pslug(p)}/"
     TITLES[k] = html.unescape(p["name"]) + SUFFIX
-    DESCRIPTIONS[k] = f'{html.unescape(p["name"])}: a pre-engineered steel building by Ferro in {p["city"]}, {p["prov"]}.'
+    DESCRIPTIONS[k] = f'{html.unescape(p["name"])}: a pre-engineered steel building by Ferro' + (f' in {loc}.' if loc else '.')
 
 for f in sorted((src / "pages").glob("*.html")):
     text = f.read_text(encoding="utf-8")

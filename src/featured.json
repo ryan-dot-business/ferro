@@ -1,0 +1,6 @@
+[
+ {"id":"nav-white-sturgeon","name":"White Sturgeon","sectors":[],"service":"","client":"","city":"","prov":"","size":"","img":"prj-white-sturgeon.jpg","desc":"","gallery":["prj-white-sturgeon.jpg"]},
+ {"id":"nav-erco-chemical","name":"Erco Chemical","sectors":["industrial"],"service":"","client":"","city":"","prov":"","size":"","img":"prj-erco-chemical.jpg","desc":"","gallery":["prj-erco-chemical.jpg"]},
+ {"id":"nav-kal-tire","name":"Kal Tire","sectors":["commercial"],"service":"","client":"","city":"","prov":"","size":"","img":"prj-kal-tire.jpg","desc":"","gallery":["prj-kal-tire.jpg"]},
+ {"id":"nav-north-galiano","name":"North Galiano Fire Hall","sectors":["emergency-response"],"service":"","client":"","city":"Galiano Island","prov":"BC","size":"","img":"prj-north-galiano.jpg","desc":"","gallery":["prj-north-galiano.jpg"]}
+]
