@@ -63,8 +63,8 @@ e.viewTransition.finished.finally(function(){r.classList.remove('vt-arrive');});
   --nav-x:36px;
 
   /* header, menus and layout (the navy theme; the white one was retired) */
-  --nav-bg:#11264a; --nav-ink:#fff; --nav-pill:#243c64; --brand-icon:#e5a824;
-  --menu-bg:#11264a; --menu-ink:#fff; --menu-label:#e5a824; --menu-hair:rgba(255,255,255,.3);
+  --nav-bg:#081b3d; --nav-ink:#fff; --nav-pill:#243c64; --brand-icon:#e5a824;
+  --menu-bg:#081b3d; --menu-ink:#fff; --menu-label:#e5a824; --menu-hair:rgba(255,255,255,.3);
   --menu-tile:rgba(255,255,255,.06); --menu-tile-2:rgba(255,255,255,.11); --menu-icon:#e5a824; --caret:#e5a824;
   --menu-pt:16px; --svc-pt:20px;
   --chip:rgba(255,255,255,.1); --chip-2:rgba(255,255,255,.16); --chip-ink:rgba(255,255,255,.5); --cta-bg:#fff; --cta-ink:var(--navy-800);
@@ -113,16 +113,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav :focus-visible{outline-color:var(--nav-ink)}
 .burger{display:none}
 
-/* morphing dropdown: one box, panes cross-fade inside */
-/* panel hangs from the button's bottom edge (34px) and overlaps the bar, so it reads as one surface with the nav;
+/* dropdown: one full-width surface under the nav; each pane is placed under its own trigger and the panes cross-fade inside */
+/* the surface hangs from the button's bottom edge (34px) and overlaps the bar, so it reads as one surface with the nav;
    clip-path cuts the shadow off the top edge and doubles as the drop-down reveal */
-.menu{position:absolute;top:34px;left:50%;width:0;height:0;background:var(--menu-bg);overflow:hidden;
+.menu{position:absolute;top:34px;left:var(--ml,0px);width:var(--mw,100vw);height:0;background:var(--menu-bg);overflow:hidden;
   box-shadow:0 4px 12px rgba(0,0,0,.25);
-  opacity:0;visibility:hidden;transform:translateX(calc(-50% + var(--mx,0px)));
-  clip-path:inset(0 -24px 100% -24px);
-  transition:opacity .2s var(--ease),clip-path .42s var(--ease),width .44s var(--ease),height .44s var(--ease),transform .44s var(--ease),visibility 0s linear .42s}
-.menu.open{opacity:1;visibility:visible;clip-path:inset(0 -24px -24px -24px);transition:opacity .12s var(--ease),clip-path .46s var(--ease),width .44s var(--ease),height .44s var(--ease),transform .44s var(--ease),visibility 0s}
-.pane{position:absolute;top:0;left:50%;width:max-content;opacity:0;pointer-events:none;
+  opacity:0;visibility:hidden;
+  clip-path:inset(0 0 100% 0);
+  transition:opacity .2s var(--ease),clip-path .42s var(--ease),height .44s var(--ease),visibility 0s linear .42s}
+.menu.open{opacity:1;visibility:visible;clip-path:inset(0 0 -24px 0);transition:opacity .12s var(--ease),clip-path .46s var(--ease),height .44s var(--ease),visibility 0s}
+.pane{position:absolute;top:0;left:var(--cx,50%);width:max-content;opacity:0;pointer-events:none;
   transform:translateX(calc(-50% + var(--dx,0px)));
   transition:opacity .14s var(--ease),transform .32s var(--ease)}
 .pane.active{opacity:1;pointer-events:auto;--dx:0px;transition:opacity .3s var(--ease) .07s,transform .44s var(--ease)}
@@ -1667,16 +1667,20 @@ main > .sectors:has(+ .promos){padding-bottom:110px}
     pill.classList.add('on');
   }
   function sizeMenu(p, now){
-    /* panes marked data-anchor slide the box so their first column sits under their own trigger's label (kept on screen) */
-    let mx = 0;
+    /* the surface spans the window; each pane is centred under the links, and panes marked data-anchor
+       shift so their first column sits under their own trigger's label (kept on screen) */
+    const lr = links.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = p.offsetWidth, lw = links.clientWidth;
+    let cx = lr.left + lw / 2;
     if ('anchor' in p.dataset){
-      const t = triggers.find(x => x.dataset.menu === p.dataset.pane), w = p.offsetWidth, lw = links.clientWidth;
+      const t = triggers.find(x => x.dataset.menu === p.dataset.pane);
       const inset = parseFloat(getComputedStyle(p.firstElementChild).paddingLeft) || 0;
-      mx = t.offsetLeft + (parseFloat(getComputedStyle(t).paddingLeft) || 0) - inset - (lw - w) / 2;
-      const right = links.getBoundingClientRect().left + (lw + w) / 2 + mx, room = document.documentElement.clientWidth - 16;
-      if (right > room) mx -= right - room;
+      cx = lr.left + t.offsetLeft + (parseFloat(getComputedStyle(t).paddingLeft) || 0) - inset + w / 2;
     }
-    const set = () => { menu.style.width = p.offsetWidth + 'px'; menu.style.height = p.offsetHeight + 'px'; menu.style.setProperty('--mx', mx + 'px'); };
+    cx = Math.min(Math.max(cx, w / 2 + 16), vw - w / 2 - 16);
+    const nr = links.closest('.nav').getBoundingClientRect();   /* match the nav bar's own width */
+    cx -= nr.left;
+    p.style.setProperty('--cx', cx + 'px');
+    const set = () => { menu.style.setProperty('--ml', (nr.left - lr.left) + 'px'); menu.style.setProperty('--mw', nr.width + 'px'); menu.style.height = p.offsetHeight + 'px'; };
     now ? instant(menu, set) : set();
   }
   function open(t){
