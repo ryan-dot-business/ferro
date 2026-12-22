@@ -55,6 +55,7 @@ SECTOR_COPY = json.loads((src / "sector-copy.json").read_text(encoding="utf-8"))
 PROJECTS = json.loads((src / "projects.json").read_text(encoding="utf-8"))
 # nav-featured projects that only have a page for now (details to come); kept out of the grid and shelves
 FEATURED = json.loads((src / "featured.json").read_text(encoding="utf-8"))
+FEATURED_IDS = {"21-437"} | {p["id"] for p in FEATURED}   # the five projects featured in the nav
 
 page = (src / "page.html").read_text(encoding="utf-8")
 why_main = (src / "why-ferro.html").read_text(encoding="utf-8").strip()
@@ -87,7 +88,8 @@ def card(p, chip=None):
     sec = chip if chip in p["sectors"] else p["sectors"][0]
     loc = f'{p["city"]}, {p["prov"]}'
     k = "project-" + pslug(p)
-    return (f'<article class="x-pcard" data-project="{p["id"]}" data-sectors="{" ".join(p["sectors"])}" data-service="{html.escape(p["service"])}" data-prov="{p["prov"]}">'
+    snap = "" if p["id"] in FEATURED_IDS else " data-snap"
+    return (f'<article class="x-pcard"{snap} data-project="{p["id"]}" data-sectors="{" ".join(p["sectors"])}" data-service="{html.escape(p["service"])}" data-prov="{p["prov"]}">'
             f'<div class="x-thumb"><img src="assets/{p["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<h3><a class="x-open" data-page="{k}" href="#{k}">{html.escape(p["name"])}</a></h3>'
             f'<p class="x-meta">{loc}</p></article>')
@@ -230,7 +232,7 @@ MAINS = {k: blocks(v) for k, v in MAINS.items()}
 views = "\n".join(f'[data-page="{k}"] main[data-view="{k}"]{{display:block}}' for k in MAINS if k != "home")
 page = page.replace("/* @page-views: build.py writes one \"show this page's main\" rule per page here */", views)
 page = page.replace("/*@views*/[]", json.dumps([k for k in MAINS if k != "home"]))
-pdata = {p["id"]: {**p, "sectorNames": [plain(SECTOR_NAMES[s]) for s in p["sectors"]]} for p in PROJECTS}
+pdata = {p["id"]: {**p, "page": "project-" + pslug(p), "url": f"/projects/{pslug(p)}/", "sectorNames": [plain(SECTOR_NAMES[s]) for s in p["sectors"]]} for p in PROJECTS}
 page = page.replace("<!--@project-data-->", '<script type="application/json" id="projectData">' + json.dumps(pdata, ensure_ascii=False).replace("</", "<\\/") + "</script>")
 page = blocks(page)
 home_main = MAINS["home"]
